@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Selección de Nivel - Shadow Realms</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="level-page">
+    
+    <!-- Header -->
+    <header class="game-header">
+        <div class="game-nav">
+            <a href="character_selection.html" class="btn-back">← Cambiar Héroe</a>
+            <div class="user-info">
+                <span class="username">Usuario123</span>
+                <span class="character-badge">⚔️ Caballero</span>
+            </div>
+            <div class="nav-links-game">
+                <a href="leaderboard.html" class="btn-profile">🏆 Ranking</a>
+                <a href="profile.html" class="btn-profile">Mi Perfil</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="level-selection">
+        
+        <!-- Título -->
+        <div class="selection-header">
+            <h1 class="page-title">Elige tu Destino</h1>
+            <p class="page-subtitle">Cada nivel es más peligroso que el anterior. ¿Estás preparado?</p>
+        </div>
+
+        <!-- Mapa de niveles (vertical) -->
+        <div class="levels-map">
+            
+            <!-- NIVEL 1: PANTANO MALDITO -->
+            <div class="level-node unlocked" data-level="1">
+                <div class="level-card">
+                    
+                    <!-- Imagen/Icono del nivel -->
+                    <div class="level-image">
+                        <div class="level-icon">🐸</div>
+                        <!-- Aquí iría: <img src="images/level1.jpg" alt="Pantano"> -->
+                    </div>
+
+                    <!-- Info del nivel -->
+                    <div class="level-info">
+                        <div class="level-header">
+                            <span class="level-number">Nivel 1</span>
+                            <div class="level-stars">
+                                <span class="star filled">⭐</span>
+                                <span class="star filled">⭐</span>
+                                <span class="star filled">⭐</span>
+                                <span class="star">⭐</span>
+                                <span class="star">⭐</span>
+                            </div>
+                        </div>
+
+                        <h3 class="level-name">Pantano Maldito</h3>
+                        <p class="level-description">
+                            Un pantano tóxico donde acecha Vorgath el Sapo Hechicero.
+                            Cuidado con las aguas envenenadas.
+                        </p>
+
+                        <!-- Boss -->
+                        <div class="level-boss">
+                            <span class="boss-label">Boss:</span>
+                            <strong>Vorgath el Sapo Hechicero</strong>
+                        </div>
+
+                        <!-- Dificultad -->
+                        <div class="level-difficulty">
+                            <span class="difficulty-label">Dificultad:</span>
+                            <div class="difficulty-stars">
+                                <span>⭐</span>
+                                <span class="empty">☆☆☆☆</span>
+                            </div>
+                        </div>
+
+                        <!-- Recompensas -->
+                        <div class="level-rewards">
+                            <span class="reward-label">Recompensas:</span>
+                            <div class="rewards-list">
+                                <span class="reward-item">🏆 500 XP</span>
+                                <span class="reward-item">💎 Gema del Pantano</span>
+                            </div>
+                        </div>
+
+                        <!-- Tu mejor puntuación -->
+                        <div class="level-score">
+                            <span>Tu mejor puntuación:</span>
+                            <strong class="score-value">12,450 pts</strong>
+                        </div>
+
+                        <!-- Botón de jugar -->
+                        <button class="btn btn-play" onclick="playLevel(1)">
+                            ▶️ Jugar Nivel
+                        </button>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Conector visual -->
+            <div class="level-connector"></div>
+
+            <!-- NIVEL 2: MONTAÑAS CONGELADAS -->
+            <div class="level-node unlocked" data-level="2">
+                <div class="level-card">
+                    
+                    <div class="level-image">
+                        <div class="level-icon">🐻</div>
+                    </div>
+
+                    <div class="level-info">
+                        <div class="level-header">
+                            <span class="level-number">Nivel 2</span>
+                            <div class="level-stars">
+                                <span class="star filled">⭐</span>
+                                <span class="star filled">⭐</span>
+                                <span class="star">⭐</span>
+                                <span class="star">⭐</span>
+                                <span class="star">⭐</span>
+                            </div>
+                        </div>
+
+                        <h3 class="level-name">Montañas Congeladas</h3>
+                        <p class="level-description">
+                            Picos helados donde el frío puede matarte antes que los enemigos.
+                            Enfrenta a Ursagor el Oso Polar Blindado.
+                        </p>
+
+                        <div class="level-boss">
+                            <span class="boss-label">Boss:</span>
+                            <strong>Ursagor el Oso Polar Blindado</strong>
+                        </div>
+
+                        <div class="level-difficulty">
+                            <span class="difficulty-label">Dificultad:</span>
+                            <div class="difficulty-stars">
+                                <span>⭐⭐</span>
+                                <span class="empty">☆☆☆</span>
+                            </div>
+                        </div>
+
+                        <div class="level-rewards">
+                            <span class="reward-label">Recompensas:</span>
+                            <div class="rewards-list">
+                                <span class="reward-item">🏆 1,000 XP</span>
+                                <span class="reward-item">❄️ Corazón de Hielo</span>
+                            </div>
+                        </div>
+
+                        <div class="level-score">
+                            <span>Tu mejor puntuación:</span>
+                            <strong class="score-value">8,920 pts</strong>
+                        </div>
+
+                        <button class="btn btn-play" onclick="playLevel(2)">
+                            ▶️ Jugar Nivel
+                        </button>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="level-connector"></div>
+
+            <!-- NIVEL 3: BOSQUE DE SOMBRAS -->
+            <div class="level-node locked" data-level="3">
+                <div class="level-card">
+                    
+                    <div class="level-image">
+                        <div class="level-icon">👤</div>
+                        <div class="lock-overlay">🔒</div>
+                    </div>
+
+                    <div class="level-info">
+                        <div class="level-header">
+                            <span class="level-number">Nivel 3</span>
+                            <div class="level-stars">
+                                <span class="star">⭐</span>
+                                <span class="star">⭐</span>
+                                <span class="star">⭐</span>
+                                <span class="star">⭐</span>
+                                <span class="star">⭐</span>
+                            </div>
+                        </div>
+
+                        <h3 class="level-name">Bosque de Sombras</h3>
+                        <p class="level-description">
+                            Un bosque donde la oscuridad es absoluta. 
+                            La misteriosa Nyx, la Sombra Viviente, te acecha.
+                        </p>
+
+                        <div class="level-boss">
+                            <span class="boss-label">Boss:</span>
+                            <strong>Nyx la Sombra Viviente</strong>
+                        </div>
+
+                        <div class="level-difficulty">
+                            <span class="difficulty-label">Dificultad:</span>
+                            <div class="difficulty-stars">
+                                <span>⭐⭐⭐</span>
+                                <span class="empty">☆☆</span>
+                            </div>
+                        </div>
+
+                        <div class="level-rewards">
+                            <span class="reward-label">Recompensas:</span>
+                            <div class="rewards-list">
+                                <span class="reward-item">🏆 1,500 XP</span>
+                                <span class="reward-item">🌑 Fragmento de Sombra</span>
+                            </div>
+                        </div>
+
+                        <div class="level-requirement">
+                            <span class="locked-text">🔒 Derrota a Ursagor para desbloquear</span>
+                        </div>
+
+                        <button class="btn btn-play" disabled>
+                            🔒 Bloqueado
+                        </button>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="level-connector locked-connector"></div>
+
+            <!-- NIVEL 4: RUINAS ANTIGUAS -->
+            <div class="level-node locked" data-level="4">
+                <div class="level-card">
+                    
+                    <div class="level-image">
+                        <div class="level-icon">🐴</div>
+                        <div class="lock-overlay">🔒</div>
+                    </div>
+
+                    <div class="level-info">
+                        <div class="level-header">
+                            <span class="level-number">Nivel 4</span>
+                            <div class="level-stars">
+                                <span class="star">⭐</span>
+                                <span class="star">⭐</span>
+                                <span class="star">⭐</span>
+                                <span class="star">⭐</span>
+                                <span class="star">⭐</span>
+                            </div>
+                        </div>
+
+                        <h3 class="level-name">Ruinas Antiguas</h3>
+                        <p class="level-description">
+                            Restos de una civilización caída bajo cielos sangrientos.
+                            Kael el Centauro Oscuro custodia estos vestigios.
+                        </p>
+
+                        <div class="level-boss">
+                            <span class="boss-label">Boss:</span>
+                            <strong>Kael el Centauro Oscuro</strong>
+                        </div>
+
+                        <div class="level-difficulty">
+                            <span class="difficulty-label">Dificultad:</span>
+                            <div class="difficulty-stars">
+                                <span>⭐⭐⭐⭐</span>
+                                <span class="empty">☆</span>
+                            </div>
+                        </div>
+
+                        <div class="level-rewards">
+                            <span class="reward-label">Recompensas:</span>
+                            <div class="rewards-list">
+                                <span class="reward-item">🏆 2,500 XP</span>
+                                <span class="reward-item">🗡️ Cuerno del Centauro</span>
+                            </div>
+                        </div>
+
+                        <div class="level-requirement">
+                            <span class="locked-text">🔒 Derrota a Nyx para desbloquear</span>
+                        </div>
+
+                        <button class="btn btn-play" disabled>
+                            🔒 Bloqueado
+                        </button>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="level-connector locked-connector"></div>
+
+            <!-- NIVEL 5: CASTILLO DEL DRAGÓN -->
+            <div class="level-node locked final" data-level="5">
+                <div class="level-card">
+                    
+                    <div class="level-image">
+                        <div class="level-icon">🐉</div>
+                        <div class="lock-overlay">🔒</div>
+                    </div>
+
+                    <div class="level-info">
+                        <div class="level-header">
+                            <span class="level-number">Nivel 5 - FINAL</span>
+                            <div class="level-stars">
+                                <span class="star">⭐</span>
+                                <span class="star">⭐</span>
+                                <span class="star">⭐</span>
+                                <span class="star">⭐</span>
+                                <span class="star">⭐</span>
+                            </div>
+                        </div>
+
+                        <h3 class="level-name">Castillo del Dragón</h3>
+                        <p class="level-description">
+                            La fortaleza infernal de Malakor. Aquí todo termina.
+                            Enfrenta primero a Valdris el Caballero de la Muerte, 
+                            y luego al mismísimo Señor de las Sombras.
+                        </p>
+
+                        <div class="level-boss">
+                            <span class="boss-label">Bosses:</span>
+                            <strong>Valdris → Malakor</strong>
+                        </div>
+
+                        <div class="level-difficulty">
+                            <span class="difficulty-label">Dificultad:</span>
+                            <div class="difficulty-stars">
+                                <span>⭐⭐⭐⭐⭐</span>
+                            </div>
+                        </div>
+
+                        <div class="level-rewards">
+                            <span class="reward-label">Recompensas:</span>
+                            <div class="rewards-list">
+                                <span class="reward-item">🏆 5,000 XP</span>
+                                <span class="reward-item">👑 Título: Matador de Dioses</span>
+                                <span class="reward-item">🎖️ Logro Platino</span>
+                            </div>
+                        </div>
+
+                        <div class="level-requirement">
+                            <span class="locked-text">🔒 Derrota a Kael para desbloquear</span>
+                        </div>
+
+                        <button class="btn btn-play btn-final" disabled>
+                            🔒 Batalla Final Bloqueada
+                        </button>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+
+    </main>
+
+    <script src="js/main.js"></script>
+    <script>
+        function playLevel(levelNumber) {
+            // Guardar nivel seleccionado
+            localStorage.setItem('currentLevel', levelNumber);
+            // Redirigir a página de juego
+            window.location.href = 'game.html';
+        }
+    </script>
+</body>
+</html>

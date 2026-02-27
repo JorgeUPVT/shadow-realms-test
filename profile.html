@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Perfil - Shadow Realms</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="profile-page">
+    
+    <!-- Header -->
+    <header class="game-header">
+        <div class="game-nav">
+            <a href="level_selection.html" class="btn-back">← Volver al Mapa</a>
+            <div class="logo-small">⚔️ SHADOW REALMS</div>
+            <div class="nav-links-game">
+                <a href="leaderboard.html" class="btn-profile">🏆 Ranking</a>
+                <a href="settings.html" class="btn-settings">⚙️ Configuración</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="profile-content">
+        
+        <div class="container">
+            
+            <!-- Perfil del Jugador -->
+            <div class="profile-header">
+                
+                <!-- Avatar y Nombre -->
+                <div class="profile-avatar-section">
+                    <div class="profile-avatar">
+                        <div class="avatar-circle">⚔️</div>
+                        <button class="btn-change-avatar">Cambiar Avatar</button>
+                    </div>
+                    
+                    <div class="profile-info">
+                        <h1 class="profile-name">Usuario123</h1>
+                        <p class="profile-title">🏆 Cazador de Sombras</p>
+                        <div class="profile-location">
+                            <span class="flag">🇲🇽</span>
+                            <span>Toluca, México</span>
+                        </div>
+                        <div class="profile-joined">
+                            Miembro desde: Enero 2026
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Estadísticas Generales -->
+                <div class="profile-stats-grid">
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon">🎮</div>
+                        <div class="stat-value">127</div>
+                        <div class="stat-label">Partidas Jugadas</div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon">🏆</div>
+                        <div class="stat-value">89</div>
+                        <div class="stat-label">Victorias</div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon">⭐</div>
+                        <div class="stat-value">12</div>
+                        <div class="stat-label">Estrellas Totales</div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon">📊</div>
+                        <div class="stat-value">70%</div>
+                        <div class="stat-label">Ratio de Victoria</div>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- Tabs de navegación -->
+            <div class="profile-tabs">
+                <button class="tab-button active" onclick="showTab('overview')">Resumen</button>
+                <button class="tab-button" onclick="showTab('characters')">Personajes</button>
+                <button class="tab-button" onclick="showTab('achievements')">Logros</button>
+                <button class="tab-button" onclick="showTab('history')">Historial</button>
+            </div>
+
+            <!-- Tab: Resumen -->
+            <div class="tab-content active" id="overview">
+                
+                <!-- Nivel y Experiencia -->
+                <div class="section-card">
+                    <h2 class="section-title">Progreso</h2>
+                    
+                    <div class="level-progress">
+                        <div class="level-info-row">
+                            <span class="current-level">Nivel 15</span>
+                            <span class="xp-text">8,450 / 10,000 XP</span>
+                        </div>
+                        <div class="xp-bar">
+                            <div class="xp-fill" style="width: 84.5%"></div>
+                        </div>
+                        <p class="next-level-text">1,550 XP para el siguiente nivel</p>
+                    </div>
+                </div>
+
+                <!-- Progreso de Niveles -->
+                <div class="section-card">
+                    <h2 class="section-title">Progreso en Niveles</h2>
+                    
+                    <div class="levels-progress">
+                        
+                        <div class="level-row completed">
+                            <div class="level-icon">🐸</div>
+                            <div class="level-details">
+                                <h4>Nivel 1: Pantano Maldito</h4>
+                                <div class="level-stars">
+                                    <span class="star filled">⭐</span>
+                                    <span class="star filled">⭐</span>
+                                    <span class="star filled">⭐</span>
+                                    <span class="star">⭐</span>
+                                    <span class="star">⭐</span>
+                                </div>
+                                <p class="best-score">Mejor puntuación: 12,450</p>
+                            </div>
+                            <div class="level-status">
+                                <span class="badge-completed">✓ Completado</span>
+                            </div>
+                        </div>
+
+                        <div class="level-row completed">
+                            <div class="level-icon">🐻</div>
+                            <div class="level-details">
+                                <h4>Nivel 2: Montañas Congeladas</h4>
+                                <div class="level-stars">
+                                    <span class="star filled">⭐</span>
+                                    <span class="star filled">⭐</span>
+                                    <span class="star">⭐</span>
+                                    <span class="star">⭐</span>
+                                    <span class="star">⭐</span>
+                                </div>
+                                <p class="best-score">Mejor puntuación: 8,920</p>
+                            </div>
+                            <div class="level-status">
+                                <span class="badge-completed">✓ Completado</span>
+                            </div>
+                        </div>
+
+                        <div class="level-row locked">
+                            <div class="level-icon">👤</div>
+                            <div class="level-details">
+                                <h4>Nivel 3: Bosque de Sombras</h4>
+                                <div class="level-stars">
+                                    <span class="star">⭐</span>
+                                    <span class="star">⭐</span>
+                                    <span class="star">⭐</span>
+                                    <span class="star">⭐</span>
+                                    <span class="star">⭐</span>
+                                </div>
+                                <p class="best-score">No completado</p>
+                            </div>
+                            <div class="level-status">
+                                <span class="badge-locked">🔒 Bloqueado</span>
+                            </div>
+                        </div>
+
+                        <div class="level-row locked">
+                            <div class="level-icon">🐴</div>
+                            <div class="level-details">
+                                <h4>Nivel 4: Ruinas Antiguas</h4>
+                                <div class="level-stars">
+                                    <span class="star">⭐</span>
+                                    <span class="star">⭐</span>
+                                    <span class="star">⭐</span>
+                                    <span class="star">⭐</span>
+                                    <span class="star">⭐</span>
+                                </div>
+                                <p class="best-score">No completado</p>
+                            </div>
+                            <div class="level-status">
+                                <span class="badge-locked">🔒 Bloqueado</span>
+                            </div>
+                        </div>
+
+                        <div class="level-row locked">
+                            <div class="level-icon">🐉</div>
+                            <div class="level-details">
+                                <h4>Nivel 5: Castillo del Dragón</h4>
+                                <div class="level-stars">
+                                    <span class="star">⭐</span>
+                                    <span class="star">⭐</span>
+                                    <span class="star">⭐</span>
+                                    <span class="star">⭐</span>
+                                    <span class="star">⭐</span>
+                                </div>
+                                <p class="best-score">No completado</p>
+                            </div>
+                            <div class="level-status">
+                                <span class="badge-locked">🔒 Bloqueado</span>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- Ranking Global -->
+                <div class="section-card">
+                    <h2 class="section-title">Tu Posición Global</h2>
+                    <div class="global-rank">
+                        <div class="rank-number">#234</div>
+                        <p class="rank-text">de 15,847 jugadores</p>
+                        <p class="rank-percentile">Top 2%</p>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Tab: Personajes -->
+            <div class="tab-content" id="characters" style="display: none;">
+                
+                <div class="section-card">
+                    <h2 class="section-title">Tus Héroes</h2>
+                    
+                    <div class="characters-list">
+                        
+                        <!-- Personaje 1 -->
+                        <div class="character-profile-card selected">
+                            <div class="char-badge">EN USO</div>
+                            <div class="char-icon">⚔️</div>
+                            <h3>El Caballero Oscuro</h3>
+                            <div class="char-level">Nivel 12</div>
+                            <div class="char-stats-mini">
+                                <span>Partidas: 45</span>
+                                <span>Victorias: 32</span>
+                            </div>
+                            <button class="btn btn-outline btn-sm" disabled>Seleccionado</button>
+                        </div>
+
+                        <!-- Personaje 2 -->
+                        <div class="character-profile-card">
+                            <div class="char-icon">🔮</div>
+                            <h3>La Hechicera de Sombras</h3>
+                            <div class="char-level">Nivel 8</div>
+                            <div class="char-stats-mini">
+                                <span>Partidas: 28</span>
+                                <span>Victorias: 19</span>
+                            </div>
+                            <button class="btn btn-primary btn-sm">Seleccionar</button>
+                        </div>
+
+                        <!-- Personaje 3 -->
+                        <div class="character-profile-card">
+                            <div class="char-icon">🏹</div>
+                            <h3>El Arquero Fantasma</h3>
+                            <div class="char-level">Nivel 10</div>
+                            <div class="char-stats-mini">
+                                <span>Partidas: 35</span>
+                                <span>Victorias: 25</span>
+                            </div>
+                            <button class="btn btn-primary btn-sm">Seleccionar</button>
+                        </div>
+
+                        <!-- Personaje 4 -->
+                        <div class="character-profile-card">
+                            <div class="char-icon">🛡️</div>
+                            <h3>El Paladín de Luz</h3>
+                            <div class="char-level">Nivel 6</div>
+                            <div class="char-stats-mini">
+                                <span>Partidas: 19</span>
+                                <span>Victorias: 13</span>
+                            </div>
+                            <button class="btn btn-primary btn-sm">Seleccionar</button>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Tab: Logros -->
+            <div class="tab-content" id="achievements" style="display: none;">
+                
+                <div class="section-card">
+                    <h2 class="section-title">Logros Desbloqueados (8/25)</h2>
+                    
+                    <div class="achievements-grid">
+                        
+                        <!-- Logro desbloqueado -->
+                        <div class="achievement-card unlocked">
+                            <div class="achievement-icon">🏆</div>
+                            <h4>Primera Victoria</h4>
+                            <p>Gana tu primera batalla</p>
+                            <span class="achievement-date">Desbloqueado: 15 Ene 2026</span>
+                        </div>
+
+                        <div class="achievement-card unlocked">
+                            <div class="achievement-icon">⚔️</div>
+                            <h4>Cazador de Sapos</h4>
+                            <p>Derrota a Vorgath</p>
+                            <span class="achievement-date">Desbloqueado: 16 Ene 2026</span>
+                        </div>
+
+                        <div class="achievement-card unlocked">
+                            <div class="achievement-icon">❄️</div>
+                            <h4>Domador de Osos</h4>
+                            <p>Derrota a Ursagor</p>
+                            <span class="achievement-date">Desbloqueado: 18 Ene 2026</span>
+                        </div>
+
+                        <div class="achievement-card unlocked">
+                            <div class="achievement-icon">🎯</div>
+                            <h4>Tirador Experto</h4>
+                            <p>Gana 10 batallas sin recibir daño</p>
+                            <span class="achievement-date">Desbloqueado: 20 Ene 2026</span>
+                        </div>
+
+                        <div class="achievement-card unlocked">
+                            <div class="achievement-icon">⏱️</div>
+                            <h4>Velocista</h4>
+                            <p>Completa un nivel en menos de 2 minutos</p>
+                            <span class="achievement-date">Desbloqueado: 21 Ene 2026</span>
+                        </div>
+
+                        <div class="achievement-card unlocked">
+                            <div class="achievement-icon">🔥</div>
+                            <h4>Racha de Fuego</h4>
+                            <p>Gana 5 batallas consecutivas</p>
+                            <span class="achievement-date">Desbloqueado: 22 Ene 2026</span>
+                        </div>
+
+                        <div class="achievement-card unlocked">
+                            <div class="achievement-icon">💎</div>
+                            <h4>Coleccionista</h4>
+                            <p>Consigue 3 gemas diferentes</p>
+                            <span class="achievement-date">Desbloqueado: 23 Ene 2026</span>
+                        </div>
+
+                        <div class="achievement-card unlocked">
+                            <div class="achievement-icon">⭐</div>
+                            <h4>Perfeccionista</h4>
+                            <p>Consigue 5 estrellas en un nivel</p>
+                            <span class="achievement-date">Desbloqueado: 24 Ene 2026</span>
+                        </div>
+
+                        <!-- Logros bloqueados -->
+                        <div class="achievement-card locked">
+                            <div class="achievement-icon">👤</div>
+                            <h4>Cazador de Sombras</h4>
+                            <p>Derrota a Nyx</p>
+                            <span class="achievement-progress">0/1</span>
+                        </div>
+
+                        <div class="achievement-card locked">
+                            <div class="achievement-icon">🐴</div>
+                            <h4>Domador de Centauros</h4>
+                            <p>Derrota a Kael</p>
+                            <span class="achievement-progress">0/1</span>
+                        </div>
+
+                        <div class="achievement-card locked">
+                            <div class="achievement-icon">⚰️</div>
+                            <h4>El Fin del Caballero</h4>
+                            <p>Derrota a Valdris</p>
+                            <span class="achievement-progress">0/1</span>
+                        </div>
+
+                        <div class="achievement-card locked">
+                            <div class="achievement-icon">🐉</div>
+                            <h4>Matador de Dioses</h4>
+                            <p>Derrota a Malakor</p>
+                            <span class="achievement-progress">0/1</span>
+                        </div>
+
+                        <div class="achievement-card locked">
+                            <div class="achievement-icon">🌟</div>
+                            <h4>Maestro de Shadow Realms</h4>
+                            <p>Consigue 5 estrellas en todos los niveles</p>
+                            <span class="achievement-progress">5/25</span>
+                        </div>
+
+                        <div class="achievement-card locked">
+                            <div class="achievement-icon">👑</div>
+                            <h4>El Campeón</h4>
+                            <p>Alcanza el Top 10 global</p>
+                            <span class="achievement-progress">Ranking: #234</span>
+                        </div>
+
+                        <div class="achievement-card locked">
+                            <div class="achievement-icon">💯</div>
+                            <h4>Invencible</h4>
+                            <p>Gana 50 batallas consecutivas</p>
+                            <span class="achievement-progress">8/50</span>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Tab: Historial -->
+            <div class="tab-content" id="history" style="display: none;">
+                
+                <div class="section-card">
+                    <h2 class="section-title">Últimas 10 Partidas</h2>
+                    
+                    <table class="history-table">
+                        <thead>
+                            <tr>
+                                <th>Fecha</th>
+                                <th>Nivel</th>
+                                <th>Personaje</th>
+                                <th>Resultado</th>
+                                <th>Puntuación</th>
+                                <th>Tiempo</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="victory">
+                                <td>22 Feb 2026</td>
+                                <td>Nivel 2</td>
+                                <td>⚔️ Caballero</td>
+                                <td><span class="badge-victory">Victoria</span></td>
+                                <td>8,920</td>
+                                <td>3:45</td>
+                            </tr>
+                            <tr class="defeat">
+                                <td>22 Feb 2026</td>
+                                <td>Nivel 2</td>
+                                <td>⚔️ Caballero</td>
+                                <td><span class="badge-defeat">Derrota</span></td>
+                                <td>5,230</td>
+                                <td>2:12</td>
+                            </tr>
+                            <tr class="victory">
+                                <td>21 Feb 2026</td>
+                                <td>Nivel 1</td>
+                                <td>⚔️ Caballero</td>
+                                <td><span class="badge-victory">Victoria</span></td>
+                                <td>12,450</td>
+                                <td>2:30</td>
+                            </tr>
+                            <tr class="victory">
+                                <td>21 Feb 2026</td>
+                                <td>Nivel 1</td>
+                                <td>🔮 Hechicera</td>
+                                <td><span class="badge-victory">Victoria</span></td>
+                                <td>11,200</td>
+                                <td>3:10</td>
+                            </tr>
+                            <tr class="defeat">
+                                <td>20 Feb 2026</td>
+                                <td>Nivel 2</td>
+                                <td>🏹 Arquero</td>
+                                <td><span class="badge-defeat">Derrota</span></td>
+                                <td>4,890</td>
+                                <td>1:55</td>
+                            </tr>
+                            <tr class="victory">
+                                <td>20 Feb 2026</td>
+                                <td>Nivel 1</td>
+                                <td>🏹 Arquero</td>
+                                <td><span class="badge-victory">Victoria</span></td>
+                                <td>10,500</td>
+                                <td>2:45</td>
+                            </tr>
+                            <tr class="victory">
+                                <td>19 Feb 2026</td>
+                                <td>Nivel 1</td>
+                                <td>🛡️ Paladín</td>
+                                <td><span class="badge-victory">Victoria</span></td>
+                                <td>9,750</td>
+                                <td>4:20</td>
+                            </tr>
+                            <tr class="defeat">
+                                <td>19 Feb 2026</td>
+                                <td>Nivel 1</td>
+                                <td>🛡️ Paladín</td>
+                                <td><span class="badge-defeat">Derrota</span></td>
+                                <td>3,200</td>
+                                <td>1:30</td>
+                            </tr>
+                            <tr class="victory">
+                                <td>18 Feb 2026</td>
+                                <td>Nivel 2</td>
+                                <td>⚔️ Caballero</td>
+                                <td><span class="badge-victory">Victoria</span></td>
+                                <td>7,650</td>
+                                <td>3:55</td>
+                            </tr>
+                            <tr class="victory">
+                                <td>18 Feb 2026</td>
+                                <td>Nivel 1</td>
+                                <td>⚔️ Caballero</td>
+                                <td><span class="badge-victory">Victoria</span></td>
+                                <td>11,800</td>
+                                <td>2:25</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+            </div>
+
+        </div>
+
+    </main>
+
+    <script src="js/main.js"></script>
+    <script>
+        function showTab(tabName) {
+            // Ocultar todos los tabs
+            const tabs = document.querySelectorAll('.tab-content');
+            tabs.forEach(tab => tab.style.display = 'none');
+
+            // Remover clase active de todos los botones
+            const buttons = document.querySelectorAll('.tab-button');
+            buttons.forEach(btn => btn.classList.remove('active'));
+
+            // Mostrar tab seleccionado
+            document.getElementById(tabName).style.display = 'block';
+
+            // Activar botón correspondiente
+            event.target.classList.add('active');
+        }
+    </script>
+</body>
+</html>

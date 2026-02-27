@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Selección de Personaje - Shadow Realms</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="selection-page">
+    
+    <!-- Header simple -->
+    <header class="game-header">
+        <div class="game-nav">
+            <a href="login.html" class="btn-back">← Salir</a>
+            <div class="user-info">
+                <span class="username">Usuario123</span>
+                <span class="level">Nivel 5</span>
+            </div>
+            <div class="nav-links-game">
+                <a href="leaderboard.html" class="btn-profile">🏆 Ranking</a>
+                <a href="profile.html" class="btn-profile">👤 Mi Perfil</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="character-selection">
+        
+        <!-- Título -->
+        <div class="selection-header">
+            <h1 class="page-title">Elige tu Héroe</h1>
+            <p class="page-subtitle">Cada héroe tiene habilidades únicas. Elige sabiamente.</p>
+        </div>
+
+        <!-- Grid de personajes -->
+        <div class="characters-grid-select">
+            
+            <!-- CABALLERO OSCURO -->
+            <div class="character-card" data-character="knight">
+                <div class="character-card-inner">
+                    
+                    <!-- Imagen del personaje -->
+                    <div class="character-portrait">
+                        <div class="character-icon">⚔️</div>
+                        <!-- Aquí iría: <img src="images/knight.png" alt="Caballero"> -->
+                    </div>
+
+                    <!-- Info -->
+                    <div class="character-info">
+                        <h3 class="character-name">El Caballero Oscuro</h3>
+                        <p class="character-class">Guerrero</p>
+                        
+                        <!-- Stats -->
+                        <div class="character-stats">
+                            <div class="stat-item">
+                                <span class="stat-label">Fuerza</span>
+                                <div class="stat-bar">
+                                    <div class="stat-fill" style="width: 90%"></div>
+                                </div>
+                                <span class="stat-value">9/10</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">Velocidad</span>
+                                <div class="stat-bar">
+                                    <div class="stat-fill" style="width: 60%"></div>
+                                </div>
+                                <span class="stat-value">6/10</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">Magia</span>
+                                <div class="stat-bar">
+                                    <div class="stat-fill" style="width: 40%"></div>
+                                </div>
+                                <span class="stat-value">4/10</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">Defensa</span>
+                                <div class="stat-bar">
+                                    <div class="stat-fill" style="width: 80%"></div>
+                                </div>
+                                <span class="stat-value">8/10</span>
+                            </div>
+                        </div>
+
+                        <!-- Descripción -->
+                        <p class="character-description">
+                            Maestro de la espada y el combate cuerpo a cuerpo. 
+                            Alta resistencia y daño físico devastador.
+                        </p>
+
+                        <!-- Compañero -->
+                        <div class="companion-info">
+                            <span class="companion-label">Compañero:</span>
+                            <strong>🐺 Lobo Espectral</strong>
+                        </div>
+
+                        <!-- Botón de selección -->
+                        <button class="btn btn-select" onclick="selectCharacter('knight')">
+                            Seleccionar
+                        </button>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- HECHICERA DE SOMBRAS -->
+            <div class="character-card" data-character="mage">
+                <div class="character-card-inner">
+                    
+                    <div class="character-portrait">
+                        <div class="character-icon">🔮</div>
+                    </div>
+
+                    <div class="character-info">
+                        <h3 class="character-name">La Hechicera de Sombras</h3>
+                        <p class="character-class">Maga</p>
+                        
+                        <div class="character-stats">
+                            <div class="stat-item">
+                                <span class="stat-label">Fuerza</span>
+                                <div class="stat-bar">
+                                    <div class="stat-fill" style="width: 40%"></div>
+                                </div>
+                                <span class="stat-value">4/10</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">Velocidad</span>
+                                <div class="stat-bar">
+                                    <div class="stat-fill" style="width: 70%"></div>
+                                </div>
+                                <span class="stat-value">7/10</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">Magia</span>
+                                <div class="stat-bar">
+                                    <div class="stat-fill" style="width: 100%"></div>
+                                </div>
+                                <span class="stat-value">10/10</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">Defensa</span>
+                                <div class="stat-bar">
+                                    <div class="stat-fill" style="width: 50%"></div>
+                                </div>
+                                <span class="stat-value">5/10</span>
+                            </div>
+                        </div>
+
+                        <p class="character-description">
+                            Maestra de las artes arcanas oscuras. 
+                            Poder mágico devastador y control del campo de batalla.
+                        </p>
+
+                        <div class="companion-info">
+                            <span class="companion-label">Compañero:</span>
+                            <strong>🦅 Cuervo Místico de Tres Ojos</strong>
+                        </div>
+
+                        <button class="btn btn-select" onclick="selectCharacter('mage')">
+                            Seleccionar
+                        </button>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- ARQUERO FANTASMA -->
+            <div class="character-card" data-character="archer">
+                <div class="character-card-inner">
+                    
+                    <div class="character-portrait">
+                        <div class="character-icon">🏹</div>
+                    </div>
+
+                    <div class="character-info">
+                        <h3 class="character-name">El Arquero Fantasma</h3>
+                        <p class="character-class">Cazador</p>
+                        
+                        <div class="character-stats">
+                            <div class="stat-item">
+                                <span class="stat-label">Fuerza</span>
+                                <div class="stat-bar">
+                                    <div class="stat-fill" style="width: 60%"></div>
+                                </div>
+                                <span class="stat-value">6/10</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">Velocidad</span>
+                                <div class="stat-bar">
+                                    <div class="stat-fill" style="width: 100%"></div>
+                                </div>
+                                <span class="stat-value">10/10</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">Magia</span>
+                                <div class="stat-bar">
+                                    <div class="stat-fill" style="width: 60%"></div>
+                                </div>
+                                <span class="stat-value">6/10</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">Defensa</span>
+                                <div class="stat-bar">
+                                    <div class="stat-fill" style="width: 40%"></div>
+                                </div>
+                                <span class="stat-value">4/10</span>
+                            </div>
+                        </div>
+
+                        <p class="character-description">
+                            Asesino silencioso con velocidad incomparable. 
+                            Ataques críticos devastadores desde las sombras.
+                        </p>
+
+                        <div class="companion-info">
+                            <span class="companion-label">Compañero:</span>
+                            <strong>🦊 Zorro Plateado Etéreo</strong>
+                        </div>
+
+                        <button class="btn btn-select" onclick="selectCharacter('archer')">
+                            Seleccionar
+                        </button>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- PALADÍN DE LUZ -->
+            <div class="character-card" data-character="paladin">
+                <div class="character-card-inner">
+                    
+                    <div class="character-portrait">
+                        <div class="character-icon">🛡️</div>
+                    </div>
+
+                    <div class="character-info">
+                        <h3 class="character-name">El Paladín de Luz</h3>
+                        <p class="character-class">Protector</p>
+                        
+                        <div class="character-stats">
+                            <div class="stat-item">
+                                <span class="stat-label">Fuerza</span>
+                                <div class="stat-bar">
+                                    <div class="stat-fill" style="width: 80%"></div>
+                                </div>
+                                <span class="stat-value">8/10</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">Velocidad</span>
+                                <div class="stat-bar">
+                                    <div class="stat-fill" style="width: 50%"></div>
+                                </div>
+                                <span class="stat-value">5/10</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">Magia</span>
+                                <div class="stat-bar">
+                                    <div class="stat-fill" style="width: 70%"></div>
+                                </div>
+                                <span class="stat-value">7/10</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">Defensa</span>
+                                <div class="stat-bar">
+                                    <div class="stat-fill" style="width: 90%"></div>
+                                </div>
+                                <span class="stat-value">9/10</span>
+                            </div>
+                        </div>
+
+                        <p class="character-description">
+                            Campeón de la luz divina. 
+                            Máxima defensa y habilidades de curación y soporte.
+                        </p>
+
+                        <div class="companion-info">
+                            <span class="companion-label">Compañero:</span>
+                            <strong>🦄 Unicornio Blanco Luminoso</strong>
+                        </div>
+
+                        <button class="btn btn-select" onclick="selectCharacter('paladin')">
+                            Seleccionar
+                        </button>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+
+    </main>
+
+    <script src="js/main.js"></script>
+    <script>
+        function selectCharacter(character) {
+            // Guardar selección
+            localStorage.setItem('selectedCharacter', character);
+            // Redirigir a selección de niveles
+            window.location.href = 'level_selection.html';
+        }
+    </script>
+
+</body>
+</html>
