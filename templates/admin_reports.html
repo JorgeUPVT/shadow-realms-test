@@ -1,0 +1,345 @@
+{% load static %}
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Reportes y Analíticas - Shadow Realms Admin</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}" />
+  </head>
+  <body class="admin-page">
+    <!-- Sidebar -->
+    <aside class="admin-sidebar">
+      <div class="admin-logo">
+        <h2>⚔️ ADMIN</h2>
+        <p>Shadow Realms</p>
+      </div>
+
+      <nav class="admin-nav">
+        <a href="admin_dashboard.html" class="admin-nav-item">
+          <span class="nav-icon">📊</span>
+          <span>Dashboard</span>
+        </a>
+        <a href="admin_users.html" class="admin-nav-item">
+          <span class="nav-icon">👥</span>
+          <span>Usuarios</span>
+        </a>
+        <a href="admin_leaderboard.html" class="admin-nav-item">
+          <span class="nav-icon">🏆</span>
+          <span>Clasificaciones</span>
+        </a>
+        <a href="admin_reports.html" class="admin-nav-item active">
+          <span class="nav-icon">📈</span>
+          <span>Reportes</span>
+        </a>
+        <a href="index.html" class="admin-nav-item logout">
+          <span class="nav-icon">🚪</span>
+          <span>Salir</span>
+        </a>
+      </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="admin-content">
+      <!-- Top Bar -->
+      <header class="admin-header">
+        <div class="admin-header-left">
+          <h1>Reportes y Analíticas</h1>
+          <p class="admin-breadcrumb">Inicio / Reportes</p>
+        </div>
+        <div class="admin-header-right">
+          <button class="btn btn-primary">Generar Reporte</button>
+          <span class="admin-user">Admin123</span>
+          <div class="admin-avatar">👤</div>
+        </div>
+      </header>
+
+      <!-- Date Range Selector -->
+      <div class="admin-card">
+        <div class="filters-section">
+          <div class="filter-controls">
+            <label>Rango de Fechas:</label>
+            <input type="date" class="date-input" value="2026-02-15" />
+            <span>hasta</span>
+            <input type="date" class="date-input" value="2026-02-22" />
+            <button class="btn btn-primary">Aplicar</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Key Metrics -->
+      <div class="admin-stats-grid">
+        <div class="stat-card-admin">
+          <div class="stat-card-icon">📈</div>
+          <div class="stat-card-info">
+            <h3>Crecimiento de Usuarios</h3>
+            <p class="stat-number">+12.5%</p>
+            <span class="stat-change positive">+1,847 esta semana</span>
+          </div>
+        </div>
+
+        <div class="stat-card-admin">
+          <div class="stat-card-icon">⏱️</div>
+          <div class="stat-card-info">
+            <h3>Tiempo Promedio de Juego</h3>
+            <p class="stat-number">24.3 min</p>
+            <span class="stat-change positive">+2.1 min vs semana pasada</span>
+          </div>
+        </div>
+
+        <div class="stat-card-admin">
+          <div class="stat-card-icon">🔄</div>
+          <div class="stat-card-info">
+            <h3>Tasa de Retención</h3>
+            <p class="stat-number">68.4%</p>
+            <span class="stat-change positive">+3.2% este mes</span>
+          </div>
+        </div>
+
+        <div class="stat-card-admin">
+          <div class="stat-card-icon">🎯</div>
+          <div class="stat-card-info">
+            <h3>Tasa de Conversión</h3>
+            <p class="stat-number">34.7%</p>
+            <span class="stat-change">Visitantes → Registros</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Charts -->
+      <div class="admin-charts-row">
+        <!-- Actividad de Usuarios -->
+        <div class="admin-card full-width">
+          <div class="card-header">
+            <h3>Actividad de Usuarios (Últimos 30 días)</h3>
+            <select class="chart-filter">
+              <option>Por día</option>
+              <option>Por semana</option>
+              <option>Por mes</option>
+            </select>
+          </div>
+          <div class="card-body">
+            <div class="line-chart">
+              <canvas id="activityChart" width="800" height="300"></canvas>
+              <!-- Placeholder ASCII para visualización -->
+              <div class="chart-placeholder">
+                <p>📊 Gráfica de líneas: Actividad de usuarios</p>
+                <p>Pico máximo: 3,456 usuarios activos (18 Feb)</p>
+                <p>Promedio: 2,847 usuarios/día</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Distribution Charts -->
+      <div class="admin-charts-row">
+        <!-- Por Nivel -->
+        <div class="admin-card">
+          <div class="card-header">
+            <h3>Distribución por Nivel</h3>
+          </div>
+          <div class="card-body">
+            <div class="distribution-chart">
+              <div class="distribution-item">
+                <span class="dist-label">Nivel 1</span>
+                <div class="dist-bar">
+                  <div class="dist-fill" style="width: 85%"></div>
+                </div>
+                <span class="dist-value">85%</span>
+              </div>
+              <div class="distribution-item">
+                <span class="dist-label">Nivel 2</span>
+                <div class="dist-bar">
+                  <div class="dist-fill" style="width: 62%"></div>
+                </div>
+                <span class="dist-value">62%</span>
+              </div>
+              <div class="distribution-item">
+                <span class="dist-label">Nivel 3</span>
+                <div class="dist-bar">
+                  <div class="dist-fill" style="width: 34%"></div>
+                </div>
+                <span class="dist-value">34%</span>
+              </div>
+              <div class="distribution-item">
+                <span class="dist-label">Nivel 4</span>
+                <div class="dist-bar">
+                  <div class="dist-fill" style="width: 18%"></div>
+                </div>
+                <span class="dist-value">18%</span>
+              </div>
+              <div class="distribution-item">
+                <span class="dist-label">Nivel 5</span>
+                <div class="dist-bar">
+                  <div class="dist-fill" style="width: 7%"></div>
+                </div>
+                <span class="dist-value">7%</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Por País -->
+        <div class="admin-card">
+          <div class="card-header">
+            <h3>Top 5 Países</h3>
+          </div>
+          <div class="card-body">
+            <div class="country-stats">
+              <div class="country-item">
+                <span class="country-flag">🇲🇽</span>
+                <span class="country-name">México</span>
+                <div class="country-bar">
+                  <div class="country-fill" style="width: 42%"></div>
+                </div>
+                <span class="country-count">6,656</span>
+              </div>
+              <div class="country-item">
+                <span class="country-flag">🇺🇸</span>
+                <span class="country-name">USA</span>
+                <div class="country-bar">
+                  <div class="country-fill" style="width: 28%"></div>
+                </div>
+                <span class="country-count">4,437</span>
+              </div>
+              <div class="country-item">
+                <span class="country-flag">🇪🇸</span>
+                <span class="country-name">España</span>
+                <div class="country-bar">
+                  <div class="country-fill" style="width: 15%"></div>
+                </div>
+                <span class="country-count">2,377</span>
+              </div>
+              <div class="country-item">
+                <span class="country-flag">🇦🇷</span>
+                <span class="country-name">Argentina</span>
+                <div class="country-bar">
+                  <div class="country-fill" style="width: 9%"></div>
+                </div>
+                <span class="country-count">1,426</span>
+              </div>
+              <div class="country-item">
+                <span class="country-flag">🇨🇴</span>
+                <span class="country-name">Colombia</span>
+                <div class="country-bar">
+                  <div class="country-fill" style="width: 6%"></div>
+                </div>
+                <span class="country-count">951</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Detailed Stats Table -->
+      <div class="admin-card">
+        <div class="card-header">
+          <h3>Estadísticas Detalladas por Nivel</h3>
+          <button class="btn btn-outline btn-sm">Exportar CSV</button>
+        </div>
+        <div class="card-body">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Nivel</th>
+                <th>Partidas Jugadas</th>
+                <th>Victorias</th>
+                <th>Derrotas</th>
+                <th>Tasa de Victoria</th>
+                <th>Tiempo Promedio</th>
+                <th>Puntuación Promedio</th>
+                <th>Estrellas Promedio</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>🐸 Nivel 1</td>
+                <td>67,234</td>
+                <td>48,956</td>
+                <td>18,278</td>
+                <td>72.8%</td>
+                <td>2:45</td>
+                <td>11,234</td>
+                <td>3.2 ⭐</td>
+              </tr>
+              <tr>
+                <td>🐻 Nivel 2</td>
+                <td>41,567</td>
+                <td>27,820</td>
+                <td>13,747</td>
+                <td>66.9%</td>
+                <td>3:18</td>
+                <td>8,756</td>
+                <td>2.8 ⭐</td>
+              </tr>
+              <tr>
+                <td>👤 Nivel 3</td>
+                <td>22,891</td>
+                <td>13,734</td>
+                <td>9,157</td>
+                <td>60.0%</td>
+                <td>4:02</td>
+                <td>6,432</td>
+                <td>2.4 ⭐</td>
+              </tr>
+              <tr>
+                <td>🐴 Nivel 4</td>
+                <td>12,456</td>
+                <td>6,228</td>
+                <td>6,228</td>
+                <td>50.0%</td>
+                <td>5:15</td>
+                <td>4,891</td>
+                <td>2.1 ⭐</td>
+              </tr>
+              <tr>
+                <td>🐉 Nivel 5</td>
+                <td>4,789</td>
+                <td>1,436</td>
+                <td>3,353</td>
+                <td>30.0%</td>
+                <td>8:42</td>
+                <td>3,127</td>
+                <td>1.6 ⭐</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Export Options -->
+      <div class="admin-card">
+        <div class="card-header">
+          <h3>Exportar Reportes</h3>
+        </div>
+        <div class="card-body">
+          <div class="export-options">
+            <div class="export-option">
+              <h4>📊 Reporte de Usuarios</h4>
+              <p>Datos completos de todos los usuarios registrados</p>
+              <button class="btn btn-outline">Descargar CSV</button>
+            </div>
+            <div class="export-option">
+              <h4>🏆 Reporte de Clasificaciones</h4>
+              <p>Rankings y puntuaciones por nivel</p>
+              <button class="btn btn-outline">Descargar CSV</button>
+            </div>
+            <div class="export-option">
+              <h4>📈 Reporte de Actividad</h4>
+              <p>Actividad diaria, semanal y mensual</p>
+              <button class="btn btn-outline">Descargar CSV</button>
+            </div>
+            <div class="export-option">
+              <h4>📋 Reporte Completo</h4>
+              <p>Todos los datos en un solo archivo</p>
+              <button class="btn btn-primary">Descargar CSV</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}" />
+  </body>
+</html>

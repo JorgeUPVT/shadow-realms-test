@@ -1,0 +1,354 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gestión de Clasificaciones - Shadow Realms Admin</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}" />
+  </head>
+  <body class="admin-page">
+    <!-- Sidebar -->
+    <aside class="admin-sidebar">
+      <div class="admin-logo">
+        <h2>⚔️ ADMIN</h2>
+        <p>Shadow Realms</p>
+      </div>
+
+      <nav class="admin-nav">
+        <a href="admin_dashboard.html" class="admin-nav-item">
+          <span class="nav-icon">📊</span>
+          <span>Dashboard</span>
+        </a>
+        <a href="admin_users.html" class="admin-nav-item">
+          <span class="nav-icon">👥</span>
+          <span>Usuarios</span>
+        </a>
+        <a href="admin_leaderboard.html" class="admin-nav-item active">
+          <span class="nav-icon">🏆</span>
+          <span>Clasificaciones</span>
+        </a>
+        <a href="admin_reports.html" class="admin-nav-item">
+          <span class="nav-icon">📈</span>
+          <span>Reportes</span>
+        </a>
+        <a href="index.html" class="admin-nav-item logout">
+          <span class="nav-icon">🚪</span>
+          <span>Salir</span>
+        </a>
+      </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="admin-content">
+      <!-- Top Bar -->
+      <header class="admin-header">
+        <div class="admin-header-left">
+          <h1>Gestión de Clasificaciones</h1>
+          <p class="admin-breadcrumb">Inicio / Clasificaciones</p>
+        </div>
+        <div class="admin-header-right">
+          <span class="admin-user">Admin123</span>
+          <div class="admin-avatar">👤</div>
+        </div>
+      </header>
+
+      <!-- Stats Overview -->
+      <div class="admin-stats-grid">
+        <div class="stat-card-admin">
+          <div class="stat-card-icon">🏆</div>
+          <div class="stat-card-info">
+            <h3>Puntuación Máxima</h3>
+            <p class="stat-number">156,890</p>
+            <span class="stat-change">ShadowSlayer</span>
+          </div>
+        </div>
+
+        <div class="stat-card-admin">
+          <div class="stat-card-icon">📊</div>
+          <div class="stat-card-info">
+            <h3>Promedio Global</h3>
+            <p class="stat-number">21,456</p>
+            <span class="stat-change positive">+234 esta semana</span>
+          </div>
+        </div>
+
+        <div class="stat-card-admin">
+          <div class="stat-card-icon">⭐</div>
+          <div class="stat-card-info">
+            <h3>Estrellas Totales</h3>
+            <p class="stat-number">48,923</p>
+            <span class="stat-change">En todos los niveles</span>
+          </div>
+        </div>
+
+        <div class="stat-card-admin">
+          <div class="stat-card-icon">🎮</div>
+          <div class="stat-card-info">
+            <h3>Nivel Más Jugado</h3>
+            <p class="stat-number">Nivel 1</p>
+            <span class="stat-change">67,234 partidas</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Filters -->
+      <div class="admin-card">
+        <div class="filters-section">
+          <div class="filter-controls">
+            <select class="filter-select">
+              <option value="global">Clasificación Global</option>
+              <option value="level1">Nivel 1 - Pantano</option>
+              <option value="level2">Nivel 2 - Montañas</option>
+              <option value="level3">Nivel 3 - Bosque</option>
+              <option value="level4">Nivel 4 - Ruinas</option>
+              <option value="level5">Nivel 5 - Castillo</option>
+            </select>
+
+            <select class="filter-select">
+              <option value="alltime">Todo el Tiempo</option>
+              <option value="monthly">Este Mes</option>
+              <option value="weekly">Esta Semana</option>
+              <option value="daily">Hoy</option>
+            </select>
+
+            <button class="btn btn-outline">Resetear Rankings</button>
+            <button class="btn btn-primary">Exportar Datos</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Leaderboard Table -->
+      <div class="admin-card">
+        <div class="card-header">
+          <h3>Top 100 - Clasificación Global</h3>
+        </div>
+        <div class="card-body">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Posición</th>
+                <th>Usuario</th>
+                <th>Personaje</th>
+                <th>Nivel</th>
+                <th>Puntuación Total</th>
+                <th>Victorias</th>
+                <th>Ratio Victoria</th>
+                <th>País</th>
+                <th>Última Actividad</th>
+                <th>Acciones</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="rank-1">
+                <td>
+                  <div class="rank-badge gold">🥇 1</div>
+                </td>
+                <td>
+                  <div class="user-cell">
+                    <span class="user-avatar-mini">⚔️</span>
+                    <span class="username-highlight">ShadowSlayer</span>
+                  </div>
+                </td>
+                <td>Caballero</td>
+                <td>25</td>
+                <td class="score-highlight">156,890</td>
+                <td>456</td>
+                <td>
+                  <div class="ratio-display">
+                    <span class="ratio-bar" style="width: 92%"></span>
+                    <span class="ratio-text">92%</span>
+                  </div>
+                </td>
+                <td>🇲🇽 México</td>
+                <td>Hace 5 min</td>
+                <td>
+                  <button class="btn-action-sm" title="Ver Detalles">👁️</button>
+                  <button class="btn-action-sm" title="Verificar">✅</button>
+                </td>
+              </tr>
+
+              <tr class="rank-2">
+                <td>
+                  <div class="rank-badge silver">🥈 2</div>
+                </td>
+                <td>
+                  <div class="user-cell">
+                    <span class="user-avatar-mini">🔮</span>
+                    <span>DarkMage89</span>
+                  </div>
+                </td>
+                <td>Hechicera</td>
+                <td>22</td>
+                <td class="score-highlight">124,567</td>
+                <td>389</td>
+                <td>
+                  <div class="ratio-display">
+                    <span class="ratio-bar" style="width: 87%"></span>
+                    <span class="ratio-text">87%</span>
+                  </div>
+                </td>
+                <td>🇪🇸 España</td>
+                <td>Hace 12 min</td>
+                <td>
+                  <button class="btn-action-sm" title="Ver Detalles">👁️</button>
+                  <button class="btn-action-sm" title="Verificar">✅</button>
+                </td>
+              </tr>
+
+              <tr class="rank-3">
+                <td>
+                  <div class="rank-badge bronze">🥉 3</div>
+                </td>
+                <td>
+                  <div class="user-cell">
+                    <span class="user-avatar-mini">🏹</span>
+                    <span>PhantomArcher</span>
+                  </div>
+                </td>
+                <td>Arquero</td>
+                <td>20</td>
+                <td class="score-highlight">98,234</td>
+                <td>312</td>
+                <td>
+                  <div class="ratio-display">
+                    <span class="ratio-bar" style="width: 84%"></span>
+                    <span class="ratio-text">84%</span>
+                  </div>
+                </td>
+                <td>🇺🇸 USA</td>
+                <td>Hace 1 hora</td>
+                <td>
+                  <button class="btn-action-sm" title="Ver Detalles">👁️</button>
+                  <button class="btn-action-sm" title="Verificar">✅</button>
+                </td>
+              </tr>
+
+              <tr>
+                <td>4</td>
+                <td>
+                  <div class="user-cell">
+                    <span class="user-avatar-mini">🛡️</span>
+                    <span>HolyKnight77</span>
+                  </div>
+                </td>
+                <td>Paladín</td>
+                <td>18</td>
+                <td>87,654</td>
+                <td>234</td>
+                <td>
+                  <div class="ratio-display">
+                    <span class="ratio-bar" style="width: 78%"></span>
+                    <span class="ratio-text">78%</span>
+                  </div>
+                </td>
+                <td>🇦🇷 Argentina</td>
+                <td>Hace 2 horas</td>
+                <td>
+                  <button class="btn-action-sm" title="Ver Detalles">👁️</button>
+                  <button class="btn-action-sm" title="Verificar">✅</button>
+                </td>
+              </tr>
+
+              <tr>
+                <td>5</td>
+                <td>
+                  <div class="user-cell">
+                    <span class="user-avatar-mini">⚔️</span>
+                    <span>DarkBlade92</span>
+                  </div>
+                </td>
+                <td>Caballero</td>
+                <td>17</td>
+                <td>76,543</td>
+                <td>201</td>
+                <td>
+                  <div class="ratio-display">
+                    <span class="ratio-bar" style="width: 73%"></span>
+                    <span class="ratio-text">73%</span>
+                  </div>
+                </td>
+                <td>🇨🇴 Colombia</td>
+                <td>Hace 3 horas</td>
+                <td>
+                  <button class="btn-action-sm" title="Ver Detalles">👁️</button>
+                  <button class="btn-action-sm" title="Verificar">✅</button>
+                </td>
+              </tr>
+
+              <!-- Más filas... -->
+            </tbody>
+          </table>
+
+          <!-- Pagination -->
+          <div class="pagination">
+            <button class="btn-page" disabled>« Anterior</button>
+            <button class="btn-page active">1</button>
+            <button class="btn-page">2</button>
+            <button class="btn-page">3</button>
+            <button class="btn-page">...</button>
+            <button class="btn-page">10</button>
+            <button class="btn-page">Siguiente »</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Suspicious Activity -->
+      <div class="admin-card">
+        <div class="card-header">
+          <h3>⚠️ Actividad Sospechosa</h3>
+        </div>
+        <div class="card-body">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Usuario</th>
+                <th>Tipo de Sospecha</th>
+                <th>Puntuación</th>
+                <th>Detectado</th>
+                <th>Acciones</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="warning-row">
+                <td>
+                  <div class="user-cell">
+                    <span class="user-avatar-mini">⚔️</span>
+                    <span>CheatUser123</span>
+                  </div>
+                </td>
+                <td>
+                  <span class="badge-danger">Puntuación imposible</span>
+                </td>
+                <td>999,999</td>
+                <td>Hace 10 min</td>
+                <td>
+                  <button class="btn btn-danger btn-sm">Banear</button>
+                  <button class="btn btn-outline btn-sm">Investigar</button>
+                </td>
+              </tr>
+              <tr class="warning-row">
+                <td>
+                  <div class="user-cell">
+                    <span class="user-avatar-mini">🔮</span>
+                    <span>SuspectMage</span>
+                  </div>
+                </td>
+                <td>
+                  <span class="badge-warning">Múltiples cuentas</span>
+                </td>
+                <td>45,678</td>
+                <td>Hace 1 hora</td>
+                <td>
+                  <button class="btn btn-danger btn-sm">Banear</button>
+                  <button class="btn btn-outline btn-sm">Investigar</button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+
+    <script src="{% static 'js/main.js' %}"></script>
+  </body>
+</html>
