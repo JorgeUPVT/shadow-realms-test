@@ -1,16 +1,17 @@
+{% load static %}
 <!doctype html>
 <html lang="es">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Configuración - Shadow Realms</title>
-    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="{% static 'css/style.css' %}" />
   </head>
   <body class="settings-page">
     <!-- Header -->
     <header class="game-header">
       <div class="game-nav">
-        <a href="profile.html" class="btn-back">← Volver al Perfil</a>
+        <a href="{% url 'profile' %}" class="btn-back">← Volver al Perfil</a>
         <div class="logo-small">⚔️ SHADOW REALMS</div>
       </div>
     </header>
@@ -48,14 +49,15 @@
           <div class="section-card">
             <h2 class="section-title">Información de la Cuenta</h2>
 
-            <form class="settings-form">
+            <form class="settings-form" method="POST" action="#">
+              {% csrf_token %}
               <div class="form-group">
                 <label for="username">Nombre de Usuario</label>
                 <input
                   type="text"
                   id="username"
                   name="username"
-                  value="Usuario123"
+                  value="{{ usuario.username }}"
                   readonly
                 />
                 <small class="form-help"
@@ -69,21 +71,27 @@
                   type="email"
                   id="email"
                   name="email"
-                  value="usuario@email.com"
+                  value="{{ usuario.email }}"
                 />
               </div>
 
               <div class="form-group">
                 <label for="country">País</label>
-                <select id="country" name="country">
-                  <option value="MX" selected>México</option>
-                  <option value="US">Estados Unidos</option>
-                  <option value="ES">España</option>
-                  <option value="AR">Argentina</option>
-                  <option value="CO">Colombia</option>
-                  <option value="CL">Chile</option>
-                  <option value="PE">Perú</option>
-                  <option value="other">Otro</option>
+                <select id="country" name="id_pais">
+                  {% for pais in paises %}
+                  <option
+                    value="{{ pais.id }}"
+                    {%
+                    if
+                    usuario.id_pais.id=""
+                    ="pais.id"
+                    %}selected{%
+                    endif
+                    %}
+                  >
+                    {{ pais.emoji_bandera }} {{ pais.nombre }}
+                  </option>
+                  {% endfor %}
                 </select>
               </div>
 
@@ -94,7 +102,9 @@
                   name="bio"
                   rows="4"
                   placeholder="Cuéntanos algo sobre ti..."
-                ></textarea>
+                >
+{{ usuario.biografia }}</textarea
+                >
                 <small class="form-help">Máximo 200 caracteres</small>
               </div>
 
@@ -107,7 +117,8 @@
           <div class="section-card">
             <h2 class="section-title">Cambiar Contraseña</h2>
 
-            <form class="settings-form">
+            <form class="settings-form" method="POST" action="#">
+              {% csrf_token %}
               <div class="form-group">
                 <label for="current_password">Contraseña Actual</label>
                 <input
@@ -146,7 +157,6 @@
 
           <div class="section-card danger-zone">
             <h2 class="section-title">Zona Peligrosa</h2>
-
             <div class="danger-actions">
               <div class="danger-item">
                 <div>
@@ -164,7 +174,8 @@
           <div class="section-card">
             <h2 class="section-title">Preferencias de Juego</h2>
 
-            <form class="settings-form">
+            <form class="settings-form" method="POST" action="#">
+              {% csrf_token %}
               <div class="form-group">
                 <label for="difficulty">Dificultad Predeterminada</label>
                 <select id="difficulty" name="difficulty">
@@ -176,38 +187,39 @@
               </div>
 
               <div class="form-group checkbox-group">
-                <label>
-                  <input type="checkbox" name="auto_save" checked />
-                  <span>Guardado Automático</span>
-                </label>
+                <label
+                  ><input type="checkbox" name="auto_save" checked /><span
+                    >Guardado Automático</span
+                  ></label
+                >
               </div>
-
               <div class="form-group checkbox-group">
-                <label>
-                  <input type="checkbox" name="show_tips" checked />
-                  <span>Mostrar Consejos de Batalla</span>
-                </label>
+                <label
+                  ><input type="checkbox" name="show_tips" checked /><span
+                    >Mostrar Consejos de Batalla</span
+                  ></label
+                >
               </div>
-
               <div class="form-group checkbox-group">
-                <label>
-                  <input type="checkbox" name="show_damage" />
-                  <span>Mostrar Números de Daño</span>
-                </label>
+                <label
+                  ><input type="checkbox" name="show_damage" /><span
+                    >Mostrar Números de Daño</span
+                  ></label
+                >
               </div>
-
               <div class="form-group checkbox-group">
-                <label>
-                  <input type="checkbox" name="screen_shake" checked />
-                  <span>Vibración de Pantalla</span>
-                </label>
+                <label
+                  ><input type="checkbox" name="screen_shake" checked /><span
+                    >Vibración de Pantalla</span
+                  ></label
+                >
               </div>
-
               <div class="form-group checkbox-group">
-                <label>
-                  <input type="checkbox" name="particles" checked />
-                  <span>Efectos de Partículas</span>
-                </label>
+                <label
+                  ><input type="checkbox" name="particles" checked /><span
+                    >Efectos de Partículas</span
+                  ></label
+                >
               </div>
 
               <button type="submit" class="btn btn-primary">
@@ -218,30 +230,28 @@
 
           <div class="section-card">
             <h2 class="section-title">Controles</h2>
-
             <div class="controls-info">
               <div class="control-row">
-                <span class="control-key">CLICK / SPACE</span>
-                <span class="control-action">Atacar</span>
+                <span class="control-key">CLICK / SPACE</span
+                ><span class="control-action">Atacar</span>
               </div>
               <div class="control-row">
-                <span class="control-key">SHIFT</span>
-                <span class="control-action">Defender</span>
+                <span class="control-key">SHIFT</span
+                ><span class="control-action">Defender</span>
               </div>
               <div class="control-row">
-                <span class="control-key">E</span>
-                <span class="control-action">Habilidad Especial</span>
+                <span class="control-key">E</span
+                ><span class="control-action">Habilidad Especial</span>
               </div>
               <div class="control-row">
-                <span class="control-key">Q</span>
-                <span class="control-action">Usar Item</span>
+                <span class="control-key">Q</span
+                ><span class="control-action">Usar Item</span>
               </div>
               <div class="control-row">
-                <span class="control-key">ESC / P</span>
-                <span class="control-action">Pausa</span>
+                <span class="control-key">ESC / P</span
+                ><span class="control-action">Pausa</span>
               </div>
             </div>
-
             <button class="btn btn-outline">Personalizar Controles</button>
           </div>
         </div>
@@ -251,7 +261,8 @@
           <div class="section-card">
             <h2 class="section-title">Configuración de Audio</h2>
 
-            <form class="settings-form">
+            <form class="settings-form" method="POST" action="#">
+              {% csrf_token %}
               <div class="form-group">
                 <label for="master_volume">Volumen General</label>
                 <div class="volume-control">
@@ -266,7 +277,6 @@
                   <span class="volume-value">70%</span>
                 </div>
               </div>
-
               <div class="form-group">
                 <label for="music_volume">Volumen de Música</label>
                 <div class="volume-control">
@@ -281,7 +291,6 @@
                   <span class="volume-value">60%</span>
                 </div>
               </div>
-
               <div class="form-group">
                 <label for="sfx_volume">Volumen de Efectos</label>
                 <div class="volume-control">
@@ -296,7 +305,6 @@
                   <span class="volume-value">80%</span>
                 </div>
               </div>
-
               <div class="form-group">
                 <label for="voice_volume">Volumen de Voces</label>
                 <div class="volume-control">
@@ -311,14 +319,13 @@
                   <span class="volume-value">75%</span>
                 </div>
               </div>
-
               <div class="form-group checkbox-group">
-                <label>
-                  <input type="checkbox" name="mute_all" />
-                  <span>Silenciar Todo</span>
-                </label>
+                <label
+                  ><input type="checkbox" name="mute_all" /><span
+                    >Silenciar Todo</span
+                  ></label
+                >
               </div>
-
               <button type="submit" class="btn btn-primary">
                 Guardar Configuración
               </button>
@@ -331,7 +338,8 @@
           <div class="section-card">
             <h2 class="section-title">Configuración de Privacidad</h2>
 
-            <form class="settings-form">
+            <form class="settings-form" method="POST" action="#">
+              {% csrf_token %}
               <div class="form-group">
                 <label for="profile_visibility">Visibilidad del Perfil</label>
                 <select id="profile_visibility" name="profile_visibility">
@@ -340,35 +348,40 @@
                   <option value="private">Privado</option>
                 </select>
               </div>
-
               <div class="form-group checkbox-group">
-                <label>
-                  <input type="checkbox" name="show_online_status" checked />
-                  <span>Mostrar Estado en Línea</span>
-                </label>
+                <label
+                  ><input
+                    type="checkbox"
+                    name="show_online_status"
+                    checked
+                  /><span>Mostrar Estado en Línea</span></label
+                >
               </div>
-
               <div class="form-group checkbox-group">
-                <label>
-                  <input type="checkbox" name="show_stats" checked />
-                  <span>Mostrar Estadísticas Públicamente</span>
-                </label>
+                <label
+                  ><input type="checkbox" name="show_stats" checked /><span
+                    >Mostrar Estadísticas Públicamente</span
+                  ></label
+                >
               </div>
-
               <div class="form-group checkbox-group">
-                <label>
-                  <input type="checkbox" name="allow_friend_requests" checked />
-                  <span>Permitir Solicitudes de Amistad</span>
-                </label>
+                <label
+                  ><input
+                    type="checkbox"
+                    name="allow_friend_requests"
+                    checked
+                  /><span>Permitir Solicitudes de Amistad</span></label
+                >
               </div>
-
               <div class="form-group checkbox-group">
-                <label>
-                  <input type="checkbox" name="show_leaderboard" checked />
-                  <span>Aparecer en Tablas de Clasificación</span>
-                </label>
+                <label
+                  ><input
+                    type="checkbox"
+                    name="show_leaderboard"
+                    checked
+                  /><span>Aparecer en Tablas de Clasificación</span></label
+                >
               </div>
-
               <button type="submit" class="btn btn-primary">
                 Guardar Configuración
               </button>
@@ -378,39 +391,43 @@
           <div class="section-card">
             <h2 class="section-title">Notificaciones</h2>
 
-            <form class="settings-form">
+            <form class="settings-form" method="POST" action="#">
+              {% csrf_token %}
               <div class="form-group checkbox-group">
-                <label>
-                  <input type="checkbox" name="email_notifications" checked />
-                  <span>Recibir Notificaciones por Email</span>
-                </label>
+                <label
+                  ><input
+                    type="checkbox"
+                    name="email_notifications"
+                    checked
+                  /><span>Recibir Notificaciones por Email</span></label
+                >
               </div>
-
               <div class="form-group checkbox-group">
-                <label>
-                  <input
+                <label
+                  ><input
                     type="checkbox"
                     name="achievement_notifications"
                     checked
-                  />
-                  <span>Notificaciones de Logros</span>
-                </label>
+                  /><span>Notificaciones de Logros</span></label
+                >
               </div>
-
               <div class="form-group checkbox-group">
-                <label>
-                  <input type="checkbox" name="leaderboard_notifications" />
-                  <span>Notificaciones de Ranking</span>
-                </label>
+                <label
+                  ><input
+                    type="checkbox"
+                    name="leaderboard_notifications"
+                  /><span>Notificaciones de Ranking</span></label
+                >
               </div>
-
               <div class="form-group checkbox-group">
-                <label>
-                  <input type="checkbox" name="news_notifications" checked />
-                  <span>Noticias y Actualizaciones</span>
-                </label>
+                <label
+                  ><input
+                    type="checkbox"
+                    name="news_notifications"
+                    checked
+                  /><span>Noticias y Actualizaciones</span></label
+                >
               </div>
-
               <button type="submit" class="btn btn-primary">
                 Guardar Configuración
               </button>
@@ -420,25 +437,17 @@
       </div>
     </main>
 
-    <script src="js/main.js"></script>
+    <script src="{% static 'js/main.js' %}"></script>
     <script>
       function showSettingsTab(tabName) {
-        // Ocultar todos los tabs
         const tabs = document.querySelectorAll(".tab-content");
         tabs.forEach((tab) => (tab.style.display = "none"));
-
-        // Remover clase active de todos los botones
         const buttons = document.querySelectorAll(".tab-button");
         buttons.forEach((btn) => btn.classList.remove("active"));
-
-        // Mostrar tab seleccionado
         document.getElementById(tabName).style.display = "block";
-
-        // Activar botón correspondiente
         event.target.classList.add("active");
       }
 
-      // Actualizar valores de volumen
       document.querySelectorAll('input[type="range"]').forEach((slider) => {
         slider.addEventListener("input", function () {
           this.nextElementSibling.textContent = this.value + "%";

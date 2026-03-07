@@ -12,4 +12,14 @@ urlpatterns = [
     path("perfil/", views.profile, name="profile"),
     path("leaderboard/", views.leaderboard, name="leaderboard"),
     path("admin-dashboard/", views.admin_dashboard, name="admin_dashboard"),
+    path("niveles/", views.level_selection, name="level_selection"),
+    path("ranking/", views.leaderboard, name="leaderboard"),
+    path("configuracion/", views.settings_view, name="settings"),
+    @login_required(login_url="/login/")
+def settings_view(request):
+    paises = CatPais.objects.filter(activo=True)
+    return render(request, "settings.html", {
+        "usuario": request.user,
+        "paises": paises,
+    })
 ]

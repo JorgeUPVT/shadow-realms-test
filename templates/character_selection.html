@@ -37,12 +37,7 @@
         <div class="character-card" data-character="{{ personaje.sprite_key }}">
           <div class="character-card-inner">
             <div class="character-portrait">
-              <div class="character-icon">
-                {% if personaje.sprite_key == 'knight' %} &#9876; {% elif
-                personaje.sprite_key == 'mage' %} &#128302; {% elif
-                personaje.sprite_key == 'archer' %} &#127993; {% elif
-                personaje.sprite_key == 'paladin' %} &#128113; {% endif %}
-              </div>
+              <div class="character-icon">{{personaje.clase}}</div>
             </div>
 
             <div class="character-info">

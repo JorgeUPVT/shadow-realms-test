@@ -88,3 +88,26 @@ def leaderboard(request):
 
 def admin_dashboard(request):
     return render(request, "admin_dashboard.html")
+
+
+@login_required(login_url="/login/")
+def level_selection(request):
+    return render(request, "level_selection.html")
+
+
+@login_required(login_url="/login/")
+def leaderboard(request):
+    return render(request, "leaderboard.html")
+
+
+@login_required(login_url="/login/")
+def settings_view(request):
+    paises = CatPais.objects.filter(activo=True)
+    return render(
+        request,
+        "settings.html",
+        {
+            "usuario": request.user,
+            "paises": paises,
+        },
+    )
