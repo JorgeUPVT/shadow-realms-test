@@ -82,14 +82,6 @@ def profile(request):
     return render(request, "profile.html", {"usuario": request.user})
 
 
-def leaderboard(request):
-    return render(request, "leaderboard.html")
-
-
-def admin_dashboard(request):
-    return render(request, "admin_dashboard.html")
-
-
 @login_required(login_url="/login/")
 def level_selection(request):
     return render(request, "level_selection.html")
@@ -111,3 +103,7 @@ def settings_view(request):
             "paises": paises,
         },
     )
+
+
+def admin_dashboard(request):
+    return render(request, "admin_dashboard.html")
