@@ -344,10 +344,9 @@
 
     <script src="{% static 'js/main.js' %}"></script>
     <script>
-      function playLevel(levelNumber) {
-        localStorage.setItem("currentLevel", levelNumber);
-        window.location.href = "#";
-      }
+     function playLevel(levelNum) {
+    window.location.href = `/juego/?nivel=${levelNum}`;
+}
     </script>
   </body>
 </html>

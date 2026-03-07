@@ -14,4 +14,10 @@ urlpatterns = [
     path("ranking/", views.leaderboard, name="leaderboard"),
     path("configuracion/", views.settings_view, name="settings"),
     path("admin-dashboard/", views.admin_dashboard, name="admin_dashboard"),
+    path("panel/usuarios/", views.admin_users, name="admin_users"),
+    path("panel/leaderboard/", views.admin_leaderboard, name="admin_leaderboard"),
+    path("panel/reports/", views.admin_reports, name="admin_reports"),
+    path("seleccionar-personaje/", views.select_character, name="select_character"),
+    path("juego/", views.game_view, name="game"),
+    path("juego/guardar/", views.save_game_result, name="save_game_result"),
 ]

@@ -89,6 +89,13 @@ class Usuario(AbstractBaseUser, PermissionsMixin):
     fecha_ultimo_login = models.DateTimeField(null=True, blank=True)
     is_active = models.BooleanField(default=True)
     is_staff = models.BooleanField(default=False)
+    personaje_seleccionado = models.ForeignKey(
+        "CatPersonaje",
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name="usuarios",
+    )
 
     USERNAME_FIELD = "username"
     REQUIRED_FIELDS = ["email"]

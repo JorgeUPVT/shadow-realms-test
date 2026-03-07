@@ -28,7 +28,7 @@
           <p class="page-subtitle">Los mejores jugadores de Shadow Realms</p>
         </div>
 
-        <!-- Filtros -->
+        <!-- Filtros (estáticos por ahora – puedes hacerlos funcionales con GET params después) -->
         <div class="leaderboard-filters">
           <div class="filter-group">
             <label>Categoría:</label>
@@ -64,44 +64,77 @@
           </div>
         </div>
 
-        <!-- Top 3 Podio -->
+        <!-- Podio dinámico (Top 3) -->
         <div class="podium">
-          <!-- 2do Lugar -->
-          <div class="podium-place second">
-            <div class="podium-rank">2</div>
-            <div class="podium-avatar">🔮</div>
-            <div class="podium-name">DarkMage89</div>
-            <div class="podium-flag">🇪🇸</div>
-            <div class="podium-score">124,567</div>
-            <div class="podium-medal">🥈</div>
-          </div>
-
-          <!-- 1er Lugar -->
+          {% if top3 %}
+          <!-- 1er lugar (índice 0) -->
+          {% with ganador=top3.0 %}
           <div class="podium-place first">
             <div class="podium-crown">👑</div>
             <div class="podium-rank">1</div>
-            <div class="podium-avatar">⚔️</div>
-            <div class="podium-name">ShadowSlayer</div>
-            <div class="podium-flag">🇲🇽</div>
-            <div class="podium-score">156,890</div>
+            <div class="podium-avatar">
+              {{ ganador.personaje_seleccionado|default:"⚔️" }}
+            </div>
+            <div class="podium-name">
+              {{ ganador.nombre_mostrar|default:ganador.username }}
+            </div>
+            <div class="podium-flag">
+              {{ ganador.id_pais.emoji_bandera|default:"🌍" }}
+            </div>
+            <div class="podium-score">
+              {{ ganador.xp_total|default:0|floatformat:"0" }}
+            </div>
             <div class="podium-medal">🥇</div>
           </div>
+          {% endwith %}
 
-          <!-- 3er Lugar -->
+          <!-- 2do lugar (índice 1) -->
+          {% if top3.1 %} {% with segundo=top3.1 %}
+          <div class="podium-place second">
+            <div class="podium-rank">2</div>
+            <div class="podium-avatar">
+              {{ segundo.personaje_seleccionado|default:"🔮" }}
+            </div>
+            <div class="podium-name">
+              {{ segundo.nombre_mostrar|default:segundo.username }}
+            </div>
+            <div class="podium-flag">
+              {{ segundo.id_pais.emoji_bandera|default:"🌍" }}
+            </div>
+            <div class="podium-score">
+              {{ segundo.xp_total|default:0|floatformat:"0" }}
+            </div>
+            <div class="podium-medal">🥈</div>
+          </div>
+          {% endwith %} {% endif %}
+
+          <!-- 3er lugar (índice 2) -->
+          {% if top3.2 %} {% with tercero=top3.2 %}
           <div class="podium-place third">
             <div class="podium-rank">3</div>
-            <div class="podium-avatar">🏹</div>
-            <div class="podium-name">PhantomArcher</div>
-            <div class="podium-flag">🇺🇸</div>
-            <div class="podium-score">98,234</div>
+            <div class="podium-avatar">
+              {{ tercero.personaje_seleccionado|default:"🏹" }}
+            </div>
+            <div class="podium-name">
+              {{ tercero.nombre_mostrar|default:tercero.username }}
+            </div>
+            <div class="podium-flag">
+              {{ tercero.id_pais.emoji_bandera|default:"🌍" }}
+            </div>
+            <div class="podium-score">
+              {{ tercero.xp_total|default:0|floatformat:"0" }}
+            </div>
             <div class="podium-medal">🥉</div>
           </div>
+          {% endwith %} {% endif %} {% else %}
+          <p>Aún no hay jugadores suficientes para el podio.</p>
+          {% endif %}
         </div>
-
         <!-- Tabla de Clasificación -->
         <div class="section-card">
           <h2 class="section-title">Ranking Completo</h2>
 
+          {% if jugadores %}
           <table class="leaderboard-table">
             <thead>
               <tr>
@@ -115,150 +148,41 @@
               </tr>
             </thead>
             <tbody>
-              <tr>
-                <td class="rank-col">4</td>
+              {% for jugador in jugadores %}
+              <tr class="{% if jugador == request.user %}your-rank{% endif %}">
+                <td class="rank-col">{{ forloop.counter }}</td>
                 <td class="player-col">
                   <div class="player-info">
-                    <span class="player-avatar-mini">🛡️</span>
-                    <span class="player-name">HolyKnight77</span>
-                  </div>
-                </td>
-                <td class="character-col">Paladín</td>
-                <td class="level-col">18</td>
-                <td class="score-col">87,654</td>
-                <td class="wins-col">234</td>
-                <td class="country-col">🇦🇷 Argentina</td>
-              </tr>
-
-              <tr>
-                <td class="rank-col">5</td>
-                <td class="player-col">
-                  <div class="player-info">
-                    <span class="player-avatar-mini">⚔️</span>
-                    <span class="player-name">DarkBlade92</span>
-                  </div>
-                </td>
-                <td class="character-col">Caballero</td>
-                <td class="level-col">17</td>
-                <td class="score-col">76,543</td>
-                <td class="wins-col">201</td>
-                <td class="country-col">🇨🇴 Colombia</td>
-              </tr>
-
-              <tr>
-                <td class="rank-col">6</td>
-                <td class="player-col">
-                  <div class="player-info">
-                    <span class="player-avatar-mini">🔮</span>
-                    <span class="player-name">ShadowWitch</span>
-                  </div>
-                </td>
-                <td class="character-col">Hechicera</td>
-                <td class="level-col">16</td>
-                <td class="score-col">65,432</td>
-                <td class="wins-col">189</td>
-                <td class="country-col">🇨🇱 Chile</td>
-              </tr>
-
-              <tr>
-                <td class="rank-col">7</td>
-                <td class="player-col">
-                  <div class="player-info">
-                    <span class="player-avatar-mini">🏹</span>
-                    <span class="player-name">SwiftArrow</span>
-                  </div>
-                </td>
-                <td class="character-col">Arquero</td>
-                <td class="level-col">15</td>
-                <td class="score-col">54,321</td>
-                <td class="wins-col">167</td>
-                <td class="country-col">🇵🇪 Perú</td>
-              </tr>
-
-              <tr>
-                <td class="rank-col">8</td>
-                <td class="player-col">
-                  <div class="player-info">
-                    <span class="player-avatar-mini">⚔️</span>
-                    <span class="player-name">IronWarrior</span>
-                  </div>
-                </td>
-                <td class="character-col">Caballero</td>
-                <td class="level-col">14</td>
-                <td class="score-col">43,210</td>
-                <td class="wins-col">145</td>
-                <td class="country-col">🇻🇪 Venezuela</td>
-              </tr>
-
-              <tr>
-                <td class="rank-col">9</td>
-                <td class="player-col">
-                  <div class="player-info">
-                    <span class="player-avatar-mini">🛡️</span>
-                    <span class="player-name">LightGuardian</span>
-                  </div>
-                </td>
-                <td class="character-col">Paladín</td>
-                <td class="level-col">14</td>
-                <td class="score-col">42,109</td>
-                <td class="wins-col">138</td>
-                <td class="country-col">🇪🇨 Ecuador</td>
-              </tr>
-
-              <tr>
-                <td class="rank-col">10</td>
-                <td class="player-col">
-                  <div class="player-info">
-                    <span class="player-avatar-mini">🔮</span>
-                    <span class="player-name">MysticSorceress</span>
-                  </div>
-                </td>
-                <td class="character-col">Hechicera</td>
-                <td class="level-col">13</td>
-                <td class="score-col">38,765</td>
-                <td class="wins-col">129</td>
-                <td class="country-col">🇺🇾 Uruguay</td>
-              </tr>
-
-              <tr>
-                <td class="rank-col">11</td>
-                <td class="player-col">
-                  <div class="player-info">
-                    <span class="player-avatar-mini">🏹</span>
-                    <span class="player-name">GhostHunter</span>
-                  </div>
-                </td>
-                <td class="character-col">Arquero</td>
-                <td class="level-col">13</td>
-                <td class="score-col">36,543</td>
-                <td class="wins-col">122</td>
-                <td class="country-col">🇧🇷 Brasil</td>
-              </tr>
-
-              <!-- Tu posición destacada -->
-              <tr class="your-rank">
-                <td class="rank-col">234</td>
-                <td class="player-col">
-                  <div class="player-info">
-                    <span class="player-avatar-mini">⚔️</span>
-                    <span class="player-name">{{ request.user.username }}</span>
+                    <span class="player-name">
+                      {{ jugador.nombre_mostrar|default:jugador.username }}
+                    </span>
+                    {% if jugador == request.user %}
                     <span class="badge-you">TÚ</span>
+                    {% endif %}
                   </div>
                 </td>
-                <td class="character-col">-</td>
-                <td class="level-col">{{ request.user.nivel_cuenta }}</td>
-                <td class="score-col">{{ request.user.xp_total }}</td>
-                <td class="wins-col">{{ request.user.partidas_ganadas }}</td>
+                <td class="character-col">
+                  {{ jugador.personaje_seleccionado|default:"—" }}
+                </td>
+                <td class="level-col">
+                  {{ jugador.nivel_cuenta|default:"—" }}
+                </td>
+                <td class="score-col">
+                  {{ jugador.xp_total|default:0|floatformat:"0" }}
+                </td>
+                <td class="wins-col">
+                  {{ jugador.partidas_ganadas|default:0 }}
+                </td>
                 <td class="country-col">
-                  {% if request.user.id_pais %} {{
-                  request.user.id_pais.emoji_bandera }} {{
-                  request.user.id_pais.nombre }} {% else %} - {% endif %}
+                  {% if jugador.id_pais %} {{ jugador.id_pais.emoji_bandera }}
+                  {{ jugador.id_pais.nombre }} {% else %} — {% endif %}
                 </td>
               </tr>
+              {% endfor %}
             </tbody>
           </table>
 
-          <!-- Paginación -->
+          <!-- Paginación placeholder -->
           <div class="pagination">
             <button class="btn-page" disabled>« Anterior</button>
             <button class="btn-page active">1</button>
@@ -268,6 +192,9 @@
             <button class="btn-page">10</button>
             <button class="btn-page">Siguiente »</button>
           </div>
+          {% else %}
+          <p class="no-data">No hay jugadores en el ranking todavía.</p>
+          {% endif %}
         </div>
 
         <!-- Tu posición destacada -->
@@ -276,15 +203,26 @@
           <div class="position-details">
             <div class="position-stat">
               <span class="position-label">Ranking Global:</span>
-              <span class="position-value">#234</span>
+              <span class="position-value">
+                {% if tu_posicion %} #{{ tu_posicion }} {% else %} Fuera del Top
+                20 {% endif %}
+              </span>
             </div>
             <div class="position-stat">
               <span class="position-label">Puntuación:</span>
-              <span class="position-value">{{ request.user.xp_total }}</span>
+              <span class="position-value"
+                >{{ request.user.xp_total|default:0|floatformat:"0" }}</span
+              >
             </div>
             <div class="position-stat">
-              <span class="position-label">Para Top 100:</span>
-              <span class="position-value">Disponible en Beta</span>
+              <span class="position-label">Victorias:</span>
+              <span class="position-value"
+                >{{ request.user.partidas_ganadas|default:0 }}</span
+              >
+            </div>
+            <div class="position-stat">
+              <span class="position-label">Para Top 10:</span>
+              <span class="position-value">¡Sigue jugando!</span>
             </div>
           </div>
           <a href="{% url 'level_selection' %}" class="btn btn-primary"

@@ -8,119 +8,101 @@
     <link rel="stylesheet" href="{% static 'css/style.css' %}" />
   </head>
   <body class="profile-page">
-    <!-- Header -->
     <header class="game-header">
       <div class="game-nav">
-        <a href="{% url 'character_selection' %}" class="btn-back"
-          >Volver al Mapa</a
-        >
+        <a href="{% url 'level_selection' %}" class="btn-back">Volver al Mapa</a>
         <div class="logo-small">SHADOW REALMS</div>
         <div class="nav-links-game">
-          <a href="#" class="btn-profile">Ranking</a>
-          <a href="#" class="btn-settings">Configuracion</a>
+          <a href="{% url 'leaderboard' %}" class="btn-profile">Ranking</a>
+          <a href="{% url 'settings' %}" class="btn-settings">Configuración</a>
         </div>
       </div>
     </header>
 
-    <!-- Main Content -->
     <main class="profile-content">
       <div class="container">
-        <!-- Perfil del Jugador -->
+
         <div class="profile-header">
           <div class="profile-avatar-section">
             <div class="profile-avatar">
-              <div class="avatar-circle">SR</div>
-            </div>
-
-            <div class="profile-info">
-              <h1 class="profile-name">
-                {{ usuario.nombre_mostrar|default:usuario.username }}
-              </h1>
-              <p class="profile-title">
-                {{ usuario.titulo|default:"Aventurero" }}
-              </p>
-              <div class="profile-location">
-                {% if usuario.id_pais %}
-                <span
-                  >{{ usuario.id_pais.emoji_bandera }} {{ usuario.id_pais.nombre
-                  }}</span
-                >
+              <div class="avatar-circle">
+                {% if usuario.personaje_seleccionado %}
+                  {{ usuario.personaje_seleccionado.clase }}
+                {% else %}
+                  SR
                 {% endif %}
               </div>
-              <div class="profile-joined">
-                Miembro desde: {{ usuario.fecha_registro|date:"F Y" }}
+            </div>
+            <div class="profile-info">
+              <h1 class="profile-name">{{ usuario.nombre_mostrar|default:usuario.username }}</h1>
+              <p class="profile-title">{{ usuario.titulo|default:"Aventurero" }}</p>
+              {% if usuario.id_pais %}
+              <div class="profile-location">
+                <span>{{ usuario.id_pais.emoji_bandera }} {{ usuario.id_pais.nombre }}</span>
               </div>
+              {% endif %}
+              <div class="profile-joined">Miembro desde: {{ usuario.fecha_registro|date:"F Y" }}</div>
             </div>
           </div>
 
-          <!-- Estadisticas Generales -->
           <div class="profile-stats-grid">
             <div class="stat-card">
               <div class="stat-value">{{ usuario.partidas_jugadas }}</div>
               <div class="stat-label">Partidas Jugadas</div>
             </div>
-
             <div class="stat-card">
               <div class="stat-value">{{ usuario.partidas_ganadas }}</div>
               <div class="stat-label">Victorias</div>
             </div>
-
             <div class="stat-card">
               <div class="stat-value">{{ usuario.estrellas_totales }}</div>
               <div class="stat-label">Estrellas Totales</div>
             </div>
-
             <div class="stat-card">
-              <div class="stat-value">0%</div>
+              <div class="stat-value">
+                {% if usuario.partidas_jugadas > 0 %}
+                  {% widthratio usuario.partidas_ganadas usuario.partidas_jugadas 100 %}%
+                {% else %}
+                  0%
+                {% endif %}
+              </div>
               <div class="stat-label">Ratio de Victoria</div>
             </div>
           </div>
         </div>
 
-        <!-- Tabs -->
         <div class="profile-tabs">
-          <button class="tab-button active" onclick="showTab('overview')">
-            Resumen
-          </button>
-          <button class="tab-button" onclick="showTab('characters')">
-            Personajes
-          </button>
-          <button class="tab-button" onclick="showTab('achievements')">
-            Logros
-          </button>
-          <button class="tab-button" onclick="showTab('history')">
-            Historial
-          </button>
+          <button class="tab-button active" onclick="showTab('overview')">Resumen</button>
+          <button class="tab-button" onclick="showTab('characters')">Personajes</button>
+          <button class="tab-button" onclick="showTab('achievements')">Logros</button>
+          <button class="tab-button" onclick="showTab('history')">Historial</button>
         </div>
 
         <!-- Tab: Resumen -->
         <div class="tab-content active" id="overview">
           <div class="section-card">
             <h2 class="section-title">Progreso</h2>
-
             <div class="level-progress">
               <div class="level-info-row">
-                <span class="current-level"
-                  >Nivel {{ usuario.nivel_cuenta }}</span
-                >
+                <span class="current-level">Nivel {{ usuario.nivel_cuenta }}</span>
                 <span class="xp-text">{{ usuario.xp_total }} XP</span>
               </div>
               <div class="xp-bar">
-                <div
-                  class="xp-fill"
-                  style="width: {% widthratio usuario.xp_total 10000 100 %}%"
-                ></div>
+                <div class="xp-fill" style="width: {% widthratio usuario.xp_total 10000 100 %}%"></div>
               </div>
             </div>
           </div>
 
           <div class="section-card">
-            <h2 class="section-title">Informacion de Cuenta</h2>
+            <h2 class="section-title">Información de Cuenta</h2>
             <div class="level-progress">
               <p><strong>Usuario:</strong> {{ usuario.username }}</p>
               <p><strong>Email:</strong> {{ usuario.email }}</p>
               <p><strong>Rol:</strong> {{ usuario.id_rol }}</p>
-              <p><strong>Registro:</strong> {{ usuario.fecha_registro }}</p>
+              <p><strong>Registro:</strong> {{ usuario.fecha_registro|date:"d/m/Y" }}</p>
+              {% if usuario.biografia %}
+              <p><strong>Biografía:</strong> {{ usuario.biografia }}</p>
+              {% endif %}
             </div>
           </div>
         </div>
@@ -128,8 +110,35 @@
         <!-- Tab: Personajes -->
         <div class="tab-content" id="characters" style="display: none">
           <div class="section-card">
-            <h2 class="section-title">Tus Heroes</h2>
-            <p>Disponible en Beta</p>
+            <h2 class="section-title">Héroe Activo</h2>
+            {% if usuario.personaje_seleccionado %}
+            <div class="character-card" style="max-width:300px;">
+              <div class="character-icon">{{ usuario.personaje_seleccionado.clase }}</div>
+              <h3>{{ usuario.personaje_seleccionado.nombre }}</h3>
+              <p>{{ usuario.personaje_seleccionado.descripcion }}</p>
+              <div class="character-stats">
+                <div class="stat-item">
+                  <span class="stat-label">Fuerza</span>
+                  <span class="stat-value">{{ usuario.personaje_seleccionado.stat_fuerza }}/10</span>
+                </div>
+                <div class="stat-item">
+                  <span class="stat-label">Velocidad</span>
+                  <span class="stat-value">{{ usuario.personaje_seleccionado.stat_velocidad }}/10</span>
+                </div>
+                <div class="stat-item">
+                  <span class="stat-label">Magia</span>
+                  <span class="stat-value">{{ usuario.personaje_seleccionado.stat_magia }}/10</span>
+                </div>
+                <div class="stat-item">
+                  <span class="stat-label">Defensa</span>
+                  <span class="stat-value">{{ usuario.personaje_seleccionado.stat_defensa }}/10</span>
+                </div>
+              </div>
+              <a href="{% url 'character_selection' %}" class="btn btn-outline" style="margin-top:10px;">Cambiar Héroe</a>
+            </div>
+            {% else %}
+            <p>No has seleccionado un héroe aún. <a href="{% url 'character_selection' %}">Seleccionar ahora</a></p>
+            {% endif %}
           </div>
         </div>
 
@@ -148,18 +157,15 @@
             <p>Disponible en Beta</p>
           </div>
         </div>
+
       </div>
     </main>
 
     <script src="{% static 'js/main.js' %}"></script>
     <script>
       function showTab(tabName) {
-        const tabs = document.querySelectorAll(".tab-content");
-        tabs.forEach((tab) => (tab.style.display = "none"));
-
-        const buttons = document.querySelectorAll(".tab-button");
-        buttons.forEach((btn) => btn.classList.remove("active"));
-
+        document.querySelectorAll(".tab-content").forEach(t => t.style.display = "none");
+        document.querySelectorAll(".tab-button").forEach(b => b.classList.remove("active"));
         document.getElementById(tabName).style.display = "block";
         event.target.classList.add("active");
       }

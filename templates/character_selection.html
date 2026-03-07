@@ -17,7 +17,7 @@
           <span class="level">Nivel {{ request.user.nivel_cuenta }}</span>
         </div>
         <div class="nav-links-game">
-          <a href="#" class="btn-profile">Ranking</a>
+          <a href="{% url 'leaderboard' %}" class="btn-profile">Ranking</a>
           <a href="{% url 'profile' %}" class="btn-profile">Mi Perfil</a>
         </div>
       </div>
@@ -100,7 +100,7 @@
 
               <button
                 class="btn btn-select"
-                onclick="selectCharacter('{{ personaje.sprite_key }}')"
+                onclick="selectCharacter('{{ personaje.sprite_key }}', {{ personaje.id }})"
               >
                 Seleccionar
               </button>
@@ -113,9 +113,21 @@
 
     <script src="{% static 'js/main.js' %}"></script>
     <script>
-      function selectCharacter(character) {
-        localStorage.setItem("selectedCharacter", character);
-        window.location.href = "level_selection.html";
+      function selectCharacter(spriteKey, personajeId) {
+        fetch("{% url 'select_character' %}", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/x-www-form-urlencoded",
+            "X-CSRFToken": "{{ csrf_token }}",
+          },
+          body: "personaje_id=" + personajeId,
+        })
+          .then((response) => response.json())
+          .then((data) => {
+            if (data.ok) {
+              window.location.href = "{% url 'level_selection' %}";
+            }
+          });
       }
     </script>
   </body>
