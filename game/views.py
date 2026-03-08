@@ -166,7 +166,17 @@ def character_selection(request):
 
 @login_required(login_url="/login/")
 def profile(request):
-    return render(request, "profile.html", {"usuario": request.user})
+    from .models import Partida
+
+    historial = Partida.objects.filter(id_usuario=request.user).order_by("-fecha")[:10]
+    return render(
+        request,
+        "profile.html",
+        {
+            "usuario": request.user,
+            "historial": historial,
+        },
+    )
 
 
 # Las siguientes vistas por ahora solo renderizan (puedes expandirlas después)
@@ -383,5 +393,40 @@ def save_game_result(request):
         request.user.save(
             update_fields=["xp_total", "partidas_ganadas", "partidas_jugadas"]
         )
+        return JsonResponse({"ok": True, "xp_ganada": xp_ganada})
+    return JsonResponse({"ok": False})
+
+
+@login_required(login_url="/login/")
+def save_game_result(request):
+    if request.method == "POST":
+        from .models import Partida
+
+        resultado = request.POST.get("resultado")
+        score = int(request.POST.get("score", 0))
+        nivel_id = int(request.POST.get("nivel_id", 1))
+        tiempo = int(request.POST.get("tiempo", 0))
+        xp_ganada = 0
+
+        if resultado == "victoria":
+            xp_ganada = 500 + score
+            request.user.xp_total += xp_ganada
+            request.user.partidas_ganadas += 1
+
+        request.user.partidas_jugadas += 1
+        request.user.save(
+            update_fields=["xp_total", "partidas_ganadas", "partidas_jugadas"]
+        )
+
+        Partida.objects.create(
+            id_usuario=request.user,
+            id_personaje=request.user.personaje_seleccionado,
+            nivel_id=nivel_id,
+            resultado=resultado.upper(),
+            score=score,
+            xp_ganada=xp_ganada,
+            tiempo_segundos=tiempo,
+        )
+
         return JsonResponse({"ok": True, "xp_ganada": xp_ganada})
     return JsonResponse({"ok": False})

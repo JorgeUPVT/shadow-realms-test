@@ -120,3 +120,29 @@ class ConfiguracionUsuario(models.Model):
 
     class Meta:
         db_table = "configuracion_usuario"
+
+
+class Partida(models.Model):
+    RESULTADO_CHOICES = [
+        ("VICTORIA", "Victoria"),
+        ("DERROTA", "Derrota"),
+    ]
+    id_usuario = models.ForeignKey(
+        Usuario, on_delete=models.CASCADE, related_name="partidas"
+    )
+    id_personaje = models.ForeignKey(
+        CatPersonaje, on_delete=models.SET_NULL, null=True, blank=True
+    )
+    nivel_id = models.SmallIntegerField(default=1)
+    resultado = models.CharField(max_length=10, choices=RESULTADO_CHOICES)
+    score = models.IntegerField(default=0)
+    xp_ganada = models.IntegerField(default=0)
+    tiempo_segundos = models.IntegerField(default=0)
+    fecha = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        db_table = "partida"
+        ordering = ["-fecha"]
+
+    def __str__(self):
+        return f"{self.id_usuario.username} - Nivel {self.nivel_id} - {self.resultado}"

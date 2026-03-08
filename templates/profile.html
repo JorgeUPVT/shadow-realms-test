@@ -151,13 +151,48 @@
         </div>
 
         <!-- Tab: Historial -->
-        <div class="tab-content" id="history" style="display: none">
-          <div class="section-card">
-            <h2 class="section-title">Historial de Partidas</h2>
-            <p>Disponible en Beta</p>
-          </div>
-        </div>
-
+       <!-- Tab: Historial -->
+<div class="tab-content" id="history" style="display: none">
+  <div class="section-card">
+    <h2 class="section-title">Historial de Partidas</h2>
+    {% if historial %}
+    <table class="leaderboard-table">
+      <thead>
+        <tr>
+          <th>Nivel</th>
+          <th>Personaje</th>
+          <th>Resultado</th>
+          <th>Score</th>
+          <th>XP Ganada</th>
+          <th>Tiempo</th>
+          <th>Fecha</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for p in historial %}
+        <tr>
+          <td>Nivel {{ p.nivel_id }}</td>
+          <td>{{ p.id_personaje.nombre|default:"-" }}</td>
+          <td>
+            {% if p.resultado == "VICTORIA" %}
+              <span style="color:#90ee90;">⚔️ Victoria</span>
+            {% else %}
+              <span style="color:#ff4444;">💀 Derrota</span>
+            {% endif %}
+          </td>
+          <td>{{ p.score }}</td>
+          <td>+{{ p.xp_ganada }} XP</td>
+          <td>{{ p.tiempo_segundos }}s</td>
+          <td>{{ p.fecha|date:"d/m/Y H:i" }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% else %}
+    <p>Aún no has jugado ninguna partida. <a href="{% url 'level_selection' %}">¡Jugar ahora!</a></p>
+    {% endif %}
+  </div>
+</div>
       </div>
     </main>
 
