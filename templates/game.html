@@ -397,6 +397,80 @@
             .then(r => r.json())
             .catch(() => {});
         }
+        function setButtonsEnabled(enabled) {
+    document.getElementById('btnAttack').disabled = !enabled;
+    document.getElementById('btnDefend').disabled = !enabled;
+    document.getElementById('btnSpecial').disabled = !enabled;
+    if (itemsRemaining > 0) document.getElementById('btnItem').disabled = !enabled;
+}
+
+function playerAttack() {
+    if (!gameActive) return;
+    setButtonsEnabled(false);
+    const damage = Math.floor(Math.random() * 20) + 10;
+    bossHP -= damage;
+    score += damage;
+    updateUI();
+    animateAttack('player');
+    showDamage(damage, 'boss');
+    addLog(`Atacaste causando ${damage} de daño`);
+    checkWinCondition();
+    if (gameActive) setTimeout(() => { bossAttack(); }, 1000);
+}
+
+function playerDefend() {
+    if (!gameActive) return;
+    setButtonsEnabled(false);
+    isDefending = true;
+    score += 5;
+    updateUI();
+    addLog('Te preparas para defender');
+    setTimeout(() => { bossAttack(); isDefending = false; }, 500);
+}
+
+function playerSpecial() {
+    if (!gameActive || playerEnergy < 20) return;
+    setButtonsEnabled(false);
+    playerEnergy -= 20;
+    const damage = Math.floor(Math.random() * 40) + 30;
+    bossHP -= damage;
+    score += damage * 2;
+    updateUI();
+    animateSpecial('player');
+    showDamage(damage, 'boss');
+    addLog(`¡Ataque especial! Causaste ${damage} de daño`);
+    checkWinCondition();
+    if (gameActive) setTimeout(() => { bossAttack(); }, 1500);
+}
+
+function useItem() {
+    if (!gameActive || itemsRemaining <= 0) return;
+    setButtonsEnabled(false);
+    itemsRemaining--;
+    playerHP = Math.min(100, playerHP + 30);
+    updateUI();
+    showHeal(30, 'player');
+    addLog(`Usaste una poción (+30 HP)`);
+    document.getElementById('btnItem').querySelector('.action-cost').textContent = `x${itemsRemaining}`;
+    setTimeout(() => { bossAttack(); }, 500);
+}
+
+function bossAttack() {
+    if (!gameActive) return;
+    let damage = Math.floor(Math.random() * 15) + 5;
+    if (isDefending) {
+        damage = Math.floor(damage * 0.5);
+        addLog(`Bloqueaste. Solo recibiste ${damage} de daño`);
+    } else {
+        addLog(`El boss te atacó causando ${damage} de daño`);
+    }
+    playerHP -= damage;
+    updateUI();
+    animateAttack('boss');
+    showDamage(damage, 'player');
+    checkLoseCondition();
+    if (gameActive) setButtonsEnabled(true);
+}
 
         function pauseGame() {
             gameActive = false;

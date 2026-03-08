@@ -182,7 +182,13 @@ def profile(request):
 # Las siguientes vistas por ahora solo renderizan (puedes expandirlas después)
 @login_required(login_url="/login/")
 def level_selection(request):
-    return render(request, "level_selection.html")
+    return render(
+        request,
+        "level_selection.html",
+        {
+            "nivel_desbloqueado": request.user.nivel_maximo_desbloqueado,
+        },
+    )
 
 
 @login_required(login_url="/login/")
@@ -412,10 +418,18 @@ def save_game_result(request):
             xp_ganada = 500 + score
             request.user.xp_total += xp_ganada
             request.user.partidas_ganadas += 1
+            # Desbloquear siguiente nivel
+            if nivel_id >= request.user.nivel_maximo_desbloqueado:
+                request.user.nivel_maximo_desbloqueado = nivel_id + 1
 
         request.user.partidas_jugadas += 1
         request.user.save(
-            update_fields=["xp_total", "partidas_ganadas", "partidas_jugadas"]
+            update_fields=[
+                "xp_total",
+                "partidas_ganadas",
+                "partidas_jugadas",
+                "nivel_maximo_desbloqueado",
+            ]
         )
 
         Partida.objects.create(

@@ -89,6 +89,7 @@ class Usuario(AbstractBaseUser, PermissionsMixin):
     fecha_ultimo_login = models.DateTimeField(null=True, blank=True)
     is_active = models.BooleanField(default=True)
     is_staff = models.BooleanField(default=False)
+    nivel_maximo_desbloqueado = models.SmallIntegerField(default=1)
     personaje_seleccionado = models.ForeignKey(
         "CatPersonaje",
         on_delete=models.SET_NULL,
