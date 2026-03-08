@@ -143,12 +143,27 @@
         </div>
 
         <!-- Tab: Logros -->
-        <div class="tab-content" id="achievements" style="display: none">
-          <div class="section-card">
-            <h2 class="section-title">Logros</h2>
-            <p>Disponible en Beta</p>
-          </div>
-        </div>
+        <!-- Tab: Logros -->
+<div class="tab-content" id="achievements" style="display: none">
+  <div class="section-card">
+    <h2 class="section-title">Logros ({{ logros.count }})</h2>
+    {% if logros %}
+    <div style="display:flex; flex-wrap:wrap; gap:16px;">
+      {% for lu in logros %}
+      <div class="stat-card" style="min-width:180px;">
+        <div style="font-size:2rem;">{{ lu.id_logro.icono }}</div>
+        <div class="stat-label" style="font-weight:bold;">{{ lu.id_logro.nombre }}</div>
+        <div style="font-size:0.8rem; opacity:0.7;">{{ lu.id_logro.descripcion }}</div>
+        <div style="font-size:0.75rem; color:#90ee90;">+{{ lu.id_logro.xp_recompensa }} XP</div>
+        <div style="font-size:0.7rem; opacity:0.5;">{{ lu.fecha_obtenido|date:"d/m/Y" }}</div>
+      </div>
+      {% endfor %}
+    </div>
+    {% else %}
+    <p>Aún no tienes logros. ¡Juega para desbloquearlos!</p>
+    {% endif %}
+  </div>
+</div>
 
         <!-- Tab: Historial -->
        <!-- Tab: Historial -->

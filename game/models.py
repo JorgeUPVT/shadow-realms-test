@@ -147,3 +147,32 @@ class Partida(models.Model):
 
     def __str__(self):
         return f"{self.id_usuario.username} - Nivel {self.nivel_id} - {self.resultado}"
+
+
+class Logro(models.Model):
+    clave = models.CharField(max_length=50, unique=True)
+    nombre = models.CharField(max_length=100)
+    descripcion = models.CharField(max_length=200)
+    icono = models.CharField(max_length=10, default="🏅")
+    xp_recompensa = models.IntegerField(default=100)
+
+    class Meta:
+        db_table = "logro"
+
+    def __str__(self):
+        return self.nombre
+
+
+class LogroUsuario(models.Model):
+    id_usuario = models.ForeignKey(
+        Usuario, on_delete=models.CASCADE, related_name="logros"
+    )
+    id_logro = models.ForeignKey(Logro, on_delete=models.CASCADE)
+    fecha_obtenido = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        db_table = "logro_usuario"
+        unique_together = ("id_usuario", "id_logro")
+
+    def __str__(self):
+        return f"{self.id_usuario.username} - {self.id_logro.nombre}"
