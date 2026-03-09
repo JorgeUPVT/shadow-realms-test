@@ -139,6 +139,8 @@ class Partida(models.Model):
     score = models.IntegerField(default=0)
     xp_ganada = models.IntegerField(default=0)
     tiempo_segundos = models.IntegerField(default=0)
+    estrellas = models.SmallIntegerField(default=0)
+
     fecha = models.DateTimeField(auto_now_add=True)
 
     class Meta:

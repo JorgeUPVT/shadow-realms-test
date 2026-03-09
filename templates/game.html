@@ -375,29 +375,14 @@
             })
             .then(r => r.json())
             .then(data => {
-    if (data.ok) {
-        document.getElementById('xpGanada').textContent = `+${data.xp_ganada} XP`;
-
-        // Mostrar estrellas reales
-        const starsContainer = document.querySelector('.stars-rating');
-        starsContainer.innerHTML = '';
-        for (let i = 1; i <= 5; i++) {
-            starsContainer.innerHTML += i <= data.estrellas ? '⭐' : '☆';
-        }
-
-        // Mostrar nivel nuevo
-        let statusMsg = `✅ Progreso guardado | Nivel ${data.nivel_nuevo}`;
-
-        // Mostrar logros nuevos
-        if (data.logros_nuevos && data.logros_nuevos.length > 0) {
-            data.logros_nuevos.forEach(l => {
-                statusMsg += `<br>🏅 ¡Logro desbloqueado! ${l.icono} ${l.nombre}`;
+                if (data.ok) {
+                    document.getElementById('xpGanada').textContent = `+${data.xp_ganada} XP`;
+                    document.getElementById('saveStatus').textContent = '✅ Progreso guardado';
+                }
+            })
+            .catch(() => {
+                document.getElementById('saveStatus').textContent = '⚠️ No se pudo guardar';
             });
-        }
-
-        document.getElementById('saveStatus').innerHTML = statusMsg;
-    }
-});
         }
 
         function saveDerrota() {
